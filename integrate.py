@@ -2,6 +2,18 @@ from pathlib import Path
 import re, html
 base = Path('dist/index.html')
 s=base.read_text()
+# Accurate Chinese title and description, matching visible app content.
+title='循环系统学习实验室 | 内科学期末复习·心电图与血流动力学'
+description='免费中文医学互动学习网页，按人卫版内科学第10版循环系统章节顺序导学，包含3D心脏解剖、肺与体循环、压力容积环、12导联心电图及心肾机制；支持离线学习。仅供教学。'
+canonical='https://xiaobai076.github.io/cardio-study-lab/'
+s=re.sub(r'<title>.*?</title>',lambda _:f'<title>{title}</title>',s,count=1)
+s=re.sub(r'<meta name="description"[^>]*>',lambda _:f'<meta name="description" content="{description}">',s,count=1)
+s=re.sub(r'<meta property="og:title"[^>]*>',lambda _:f'<meta property="og:title" content="{title}">',s,count=1)
+s=re.sub(r'<meta property="og:description"[^>]*>',lambda _:f'<meta property="og:description" content="{description}">',s,count=1)
+s=s.replace('<meta name="apple-mobile-web-app-title" content="CardioMechanics">','<meta name="apple-mobile-web-app-title" content="循环系统实验室">')
+s=s.replace('</head>',f'<link rel="canonical" href="{canonical}">\n<meta property="og:url" content="{canonical}">\n<meta property="og:locale" content="zh_CN">\n</head>',1)
+intro='<div class="limit-note"><h1 style="font-size:clamp(19px,3vw,25px);line-height:1.3;margin:0 0 6px;color:var(--ink)">内科学循环系统互动学习实验室</h1><p style="margin:0 0 6px">免费中文期末复习：从心脏解剖、肺循环与体循环，到心衰、高血压、瓣膜病、血流动力学、12导联心电图和心肾机制。先理解机制，再做互动自测。网页无需登录或AI额度。</p><p style="margin:0"><a href="https://github.com/xiaobai076/cardio-study-lab" target="_blank" rel="noopener">项目源码、使用指南及版权说明</a> · 简化模型仅供学习，与教材出版社无官方隶属关系。</p></div>'
+s=s.replace('<section class="view" id="view-learn">','<section class="view" id="view-learn">'+intro,1)
 # Make the module navigation work well on phones with Chinese text instead of unlabeled icons.
 labels=[('learn','章节导学'),('anatomy','心脏与循环'),('sim','血流动力学'),('ecg','心电图'),('renal','心肾机制'),('library','病例预设'),('reference','说明与来源')]
 nav='<nav class="nav" role="tablist" aria-label="学习模块">'+''.join(f'<button data-view="{k}" role="tab" aria-selected="{"true" if k=="learn" else "false"}"'+(' class="active"' if k=='learn' else '')+f'><span>{v}</span></button>' for k,v in labels)+'</nav>'
