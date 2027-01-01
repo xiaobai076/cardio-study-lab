@@ -1,0 +1,113 @@
+<section id="ecg-module" aria-labelledby="ecg-title">
+<style>
+#ecg-module{--ecg-ink:#183f46;--ecg-red:#ae2c48;--ecg-paper:#fff7f7;--ecg-muted:#45656a;color:var(--ecg-ink);line-height:1.55;text-align:left}
+#ecg-module *{box-sizing:border-box}
+#ecg-module h2,#ecg-module h3{color:var(--ecg-ink);margin:.55rem 0}
+#ecg-module button,#ecg-module select{font:inherit;color:inherit;background:#fff;border:1px solid #b7cece;border-radius:.6rem;padding:.55rem .75rem;cursor:pointer}
+#ecg-module button:hover,#ecg-module button:focus-visible{border-color:#27837e;outline-offset:2px}
+#ecg-module button[aria-pressed="true"]{background:#d8f0eb;border-color:#27837e}
+#ecg-module .ecg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.8rem 0}
+#ecg-module .ecg-box{border:1px solid #dce7e6;background:#fff;border-radius:1rem;padding:1rem;margin:.8rem 0;overflow:hidden}
+#ecg-module .ecg-label{font-size:.85rem;color:var(--ecg-muted);margin:0 0 .4rem}
+#ecg-module .ecg-graph{width:100%;overflow:auto;border:1px solid #efd3d7;border-radius:.5rem;background:var(--ecg-paper)}
+#ecg-module svg{display:block;width:100%;height:auto;margin:0;min-width:680px}
+#ecg-module svg text{font-family:system-ui,sans-serif;fill:#5c3941;font-size:15px}
+#ecg-module .ecg-tip{font-size:.86rem;color:#45656a}
+#ecg-module .ecg-answer h3{color:#226a62}
+#ecg-module .ecg-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem}
+#ecg-module .ecg-point{background:#edf6f4;padding:.7rem;border-radius:.6rem}
+#ecg-module .ecg-point b{display:block;color:#266a65;font-size:.8rem}
+#ecg-module .ecg-warning{background:#fff1e9;color:#78462f;border-left:3px solid #d78457;padding:.6rem .8rem}
+#ecg-module [hidden]{display:none!important}
+#ecg-module a{color:#287b77}
+</style>
+<h2 id="ecg-title">心电图实验室 · 12 导联与节律识别</h2>
+<p class="ecg-warning">仅供教学：下列波形为数学合成的简化示意，并非真实患者心电图；不能用于诊断或排除疾病。真实心电图需结合完整记录和临床情况判读。</p>
+<div class="ecg-tools">
+<label for="ecg-rhythm">节律：</label><select id="ecg-rhythm"></select>
+<button id="ecg-quiz" type="button" aria-pressed="false">遮答案练习</button>
+<button id="ecg-new" type="button" hidden>换一题</button>
+<button id="ecg-reveal" type="button" hidden>揭晓答案</button>
+</div>
+<div class="ecg-box">
+<h3>12 导联教学示意</h3>
+<p class="ecg-label">横向连续时间排列：I / aVR / V1 / V4 · II / aVL / V2 / V5 · III / aVF / V3 / V6。各导联同一起始节律，分段显示；导联形态是近似投影，不体现真实病人的电轴和局部病变。</p>
+<div class="ecg-graph"><svg id="ecg-twelve" viewBox="0 0 1250 375" role="img" aria-label="12 导联合成心电图"><defs>
+<pattern id="ecg-small-a" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#f2c7ce" stroke-width=".55"/></pattern>
+<pattern id="ecg-big-a" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="url(#ecg-small-a)"/><path d="M25 0H0V25" fill="none" stroke="#e7a2ad" stroke-width=".85"/></pattern>
+</defs><rect width="1250" height="375" fill="url(#ecg-big-a)"/><g id="ecg-twelve-lines"></g></svg></div>
+</div>
+<div class="ecg-box">
+<h3>动态长条 · II 导联</h3>
+<p class="ecg-label">显示最近 6 秒，移动观察 RR 间期；横向 1 小格＝0.04 秒，纵向 1 小格＝0.1 mV；大格＝0.20 秒 / 0.5 mV（示意标度 25 mm/s、10 mm/mV）。</p>
+<div class="ecg-graph"><svg id="ecg-strip" viewBox="0 0 750 150" role="img" aria-label="动态 II 导联合成心电图"><defs>
+<pattern id="ecg-small-b" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#f2c7ce" stroke-width=".55"/></pattern>
+<pattern id="ecg-big-b" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="url(#ecg-small-b)"/><path d="M25 0H0V25" fill="none" stroke="#e7a2ad" stroke-width=".85"/></pattern>
+</defs><rect width="750" height="150" fill="url(#ecg-big-b)"/><path d="M8 65v-50h25v50h10" fill="none" stroke="#8c5261" stroke-width="1.6"/><text x="8" y="88" style="font-size:9px">1mV</text><path id="ecg-strip-line" fill="none" stroke="#253e41" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="8" y="142">II</text></svg></div>
+<div class="ecg-tools"><button id="ecg-play" type="button">▶ 播放</button><button id="ecg-step" type="button">前进 0.2 秒</button><button id="ecg-reset" type="button">回到起点</button><span id="ecg-time">t = 6.0 秒</span></div>
+</div>
+<div class="ecg-box ecg-answer" id="ecg-answer" aria-live="polite"><h3 id="ecg-answer-name"></h3><div class="ecg-points" id="ecg-points"></div><p id="ecg-mechanism"></p><p id="ecg-trick"></p></div>
+<div class="ecg-box" id="ecg-hidden-hint" hidden><h3>先自己判断</h3><p>顺序：看心室率 → RR 是否整齐 → 找 P 波 → P 与 QRS 的关系 → QRS 宽度。用答案按钮核对。</p></div>
+<p class="ecg-tip">判读要点参考：<a href="https://www.heart.org/en/health-topics/arrhythmia/about-arrhythmia" target="_blank" rel="noopener noreferrer">美国心脏协会（AHA）心律失常</a>；<a href="https://www.heart.org/en/health-topics/arrhythmia/about-arrhythmia/conduction-disorders" target="_blank" rel="noopener noreferrer">传导障碍</a>；<a href="https://www.heart.org/-/media/6AC9711257BD427B8C4638BC44523E48.pdf#page=6" target="_blank" rel="noopener noreferrer">AHA ACLS 节律学习材料</a>。波形独立生成，不是原图临摹。</p>
+<script>
+(function(){
+'use strict';
+const root=document.querySelector('#ecg-module'); if(!root)return;
+const $=s=>root.querySelector(s);
+const modes={
+normal:{name:'正常窦性心律',rate:'75 次/分',rr:'规则',p:'每个 QRS 前有窦性 P 波',pr:'恒定、正常',qrs:'窄',why:'窦房结规律起搏，依次传至心房、房室结和心室。',tip:'P 波与 QRS 一一对应，RR 整齐。'},
+af:{name:'心房颤动 AF',rate:'不固定（示例约 95）',rr:'绝对不规则',p:'无明确 P 波，可见 f 波',pr:'无法测量',qrs:'本例窄',why:'心房电活动紊乱，房室结不规则地下传冲动。',tip:'无规律 P 波 + RR 绝对不规则。并非所有房颤均能看见明显 f 波。'},
+flutter:{name:'心房扑动（2:1 下传）',rate:'150 次/分',rr:'本例规则',p:'锯齿样 F 波，约 300 次/分',pr:'不适用',qrs:'本例窄',why:'规则快速的心房折返，每两个心房冲动下传一个。',tip:'重点寻找下壁导联的连续 F 波；房扑也可有不固定的传导比例。'},
+pvc:{name:'室性期前收缩 PVC',rate:'背景 75 次/分',rr:'室早使间期提前并出现长间歇',p:'室早前无相关 P 波',pr:'背景正常',qrs:'提前、宽大畸形',why:'心室异位起搏，激动经心肌传播，常伴继发性 ST-T 改变。',tip:'本例有完全性代偿间歇；不能仅凭停顿诊断室早。'},
+av1:{name:'一度房室传导阻滞',rate:'75 次/分',rr:'规则',p:'P 与 QRS 一一对应',pr:'延长（>0.20 秒）',qrs:'本例窄',why:'房室传导延缓，但每个心房冲动都能传至心室。',tip:'只延长，不漏搏。'},
+av2i:{name:'二度 I 型房室传导阻滞（文氏型）',rate:'本例约 56 次/分',rr:'周期性漏搏',p:'P 波规则，部分不下传',pr:'逐渐延长，随后漏搏',qrs:'本例窄',why:'传导逐次延迟，直到某个心房冲动未传至心室。',tip:'越拖越长，最后脱落；漏搏后 PR 再缩短。'},
+av2ii:{name:'二度 II 型房室传导阻滞',rate:'本例约 56 次/分',rr:'漏搏引起长间歇',p:'P 规则，间歇性未下传',pr:'已下传 PR 恒定',qrs:'本例宽，亦可窄',why:'部分心房冲动突然不能传至心室，已传导搏动的 PR 不逐渐延长。',tip:'PR 固定，突然漏搏；2:1 阻滞通常不能仅凭 PR 变化区分 I、II 型。'},
+av3:{name:'三度房室传导阻滞',rate:'心房 75，心室约 38',rr:'心室逸搏本例规则',p:'P 规则，与 QRS 无固定关系',pr:'无固定 PR',qrs:'本例宽大逸搏',why:'房与室完全脱离，心室由较慢的逸搏节律维持。',tip:'P 波与 QRS 各走各的；不能因偶然靠得近就判成下传。'},
+vt:{name:'单形性室性心动过速 VT',rate:'180 次/分',rr:'本例规则',p:'本例不明显',pr:'无法测量',qrs:'连续宽大 QRS',why:'心室异常快速激动，连续宽大波群形态相似。',tip:'宽 QRS 快速心律不能只凭此图断定；真实情况下需临床专业评估。'},
+vf:{name:'心室颤动 VF',rate:'无有组织的心室率',rr:'不能测量',p:'不可辨认',pr:'不可辨认',qrs:'无可辨认 QRS',why:'心室电活动高度混乱，不能形成有效泵血。',tip:'典型无序、不规则波动，无明确 QRS；真实室颤属于危及生命的急症。'},
+svt:{name:'规则窄 QRS 室上性心动过速 SVT',rate:'约 176 次/分',rr:'规则',p:'本例 P 波隐藏或不明显',pr:'难测',qrs:'本例窄',why:'起源于心室以上的快速节律；示例为常见规则窄 QRS 表现。',tip:'室上速不总是窄 QRS，有时可伴差异性传导；本例别与房扑 2:1 混淆。'}
+};
+const select=$('#ecg-rhythm');Object.entries(modes).forEach(([key,x])=>{const opt=document.createElement('option');opt.value=key;opt.textContent=x.name;select.append(opt)});
+const g=(x,c,w)=>Math.exp(-0.5*((x-c)/w)**2);
+const limb={I:[.65,.09,.07,.22],II:[1,.13,.19,.30],III:[.35,.04,.12,.08],aVR:[-.825,-.11,-.13,-.26],aVL:[.15,.025,-.035,.07],aVF:[.675,.085,.155,.19],V1:[.28,.045,1.08,-.12],V2:[.52,.07,.84,.13],V3:[.83,.075,.5,.27],V4:[1.20,.10,.30,.34],V5:[1.1,.115,.20,.31],V6:[.9,.10,.15,.25]};
+const mod=(a,b)=>((a%b)+b)%b;
+function buildEvents(mode,start,end){
+ const p=[],q=[];const a=(t)=>{if(t>=start-1&&t<=end+1)p.push(t)},v=(t,wide=false)=>{if(t>=start-1&&t<=end+1)q.push({t,wide})};
+ if(mode==='af'){const intervals=[.68,.43,.86,.52,.79,.38,.69,.55,.95,.46],period=intervals.reduce((x,y)=>x+y,0); for(let k=Math.floor((start-1)/period);k*period<end+1;k++){let t=k*period+.22;for(const i of intervals){v(t);t+=i}}}
+ else if(mode==='vf'){}
+ else if(mode==='flutter'||mode==='vt'||mode==='svt'){const dt=mode==='flutter'?.4:mode==='vt'?1/3:.34;for(let n=Math.floor((start-1)/dt);n*dt<end+1;n++)v(n*dt+.24,mode==='vt')}
+ else if(mode==='av3'){for(let n=Math.floor((start-1)/.8);n*.8<end+1;n++)a(n*.8);for(let n=Math.floor((start-1)/1.58);n*1.58<end+1;n++)v(n*1.58+.42,true)}
+ else if(mode==='pvc'){for(let n=Math.floor((start-1)/.8);n*.8<end+1;n++){a(n*.8);const j=mod(n,6);if(j!==4)v(n*.8+.19);if(j===3)v(n*.8+.69,true)}}
+ else{for(let n=Math.floor((start-1)/.8);n*.8<end+1;n++){let t=n*.8;a(t);let k=mod(n,4);if((mode==='av2i'||mode==='av2ii')&&k===3)continue;let delay=mode==='av1'?.32:mode==='av2i'?[.19,.25,.31][k]:.19;v(t+delay,mode==='av2ii')}}
+ return {p,q};
+}
+function signal(mode,t,lead,events){
+ const [r,p,s,tw]=limb[lead];let y=0;
+ if(mode==='af')y+=(lead==='V1'?1.4:1)*(.032*Math.sin(2*Math.PI*7.1*t)+.018*Math.sin(2*Math.PI*11.8*t+.9)+.011*Math.sin(2*Math.PI*5.8*t));
+ if(mode==='flutter'){const f=mod(t,.2)/.2;y+=(lead==='II'||lead==='III'||lead==='aVF'?-1:lead==='V1'?1:.42)*(.105*(2*f-1)-.02*Math.sin(2*Math.PI*f));}
+ if(mode==='vf'){return (.24+.17*Math.sin(t*2.2))*Math.sin(2*Math.PI*(4.3*t+.14*Math.sin(t*5.9)))+.12*Math.sin(2*Math.PI*7.8*t+.54)+.06*Math.sin(2*Math.PI*2.1*t)}
+ for(const pt of events.p)if(Math.abs(t-pt)<.16)y+=p*g(t,pt,.025);
+ for(const e of events.q){let d=t-e.t;if(d<-.18||d>.58)continue;if(e.wide){let sign=lead==='aVR'?-1:lead==='V1'?-1:1;y+=sign*(.88*g(d,-.015,.045)-.48*g(d,.09,.043)-.27*g(d,.21,.055));}
+ else {y+=-.10*r*g(d,-.025,.010)+r*g(d,0,.012)-s*g(d,.024,.014)+tw*g(d,mode==='flutter'||mode==='svt'?.145:.23,mode==='flutter'||mode==='svt'?.033:.053);}}
+ return y;
+}
+const svgNS='http://www.w3.org/2000/svg';
+function svgEl(name,attrs){const n=document.createElementNS(svgNS,name);for(const k in attrs)n.setAttribute(k,attrs[k]);return n;}
+function pathFor(mode,lead,t0,duration,x0,y0){const events=buildEvents(mode,t0,t0+duration);let str='';for(let px=0;px<=duration*125;px+=.65){let t=t0+px/125;let y=y0-signal(mode,t,lead,events)*50;str+=(str?'L':'M')+(px+x0).toFixed(1)+' '+y.toFixed(1)}return str;}
+let active='normal',playing=false,time=6,prev=0,lastDraw=0,frame=null,quiz=false;
+function drawTwelve(){const container=$('#ecg-twelve-lines');container.replaceChildren();const leads=['I','aVR','V1','V4','II','aVL','V2','V5','III','aVF','V3','V6'];for(let i=0;i<12;i++){let x=(i%4)*312.5,y=Math.floor(i/4)*125+65;let d=pathFor(active,leads[i],(i%4)*2.5,2.5,x,y);const path=svgEl('path',{d,fill:'none',stroke:'#253e41','stroke-width':'1.35','vector-effect':'non-scaling-stroke'});container.append(path);let t=svgEl('text',{x:x+8,y:y-46});t.textContent=leads[i];container.append(t);if(i%4){container.append(svgEl('path',{d:'M'+x+' '+(y-51)+'v102',stroke:'#c38e95','stroke-dasharray':'3 4'}));}}}
+function drawStrip(){$('#ecg-strip-line').setAttribute('d',pathFor(active,'II',time-6,6,0,75));$('#ecg-time').textContent='t = '+time.toFixed(1)+' 秒';}
+function updateAnswer(){const m=modes[active];$('#ecg-answer-name').textContent=m.name;const points=$('#ecg-points');points.replaceChildren();for(const [k,v] of [['心室率',m.rate],['RR 间期',m.rr],['P 波',m.p],['PR / 房室关系',m.pr],['QRS',m.qrs]]){let c=document.createElement('div'),b=document.createElement('b'),z=document.createElement('span');c.className='ecg-point';b.textContent=k;z.textContent=v;c.append(b,z);points.append(c);}$('#ecg-mechanism').textContent='机制：'+m.why;$('#ecg-trick').textContent='识别要点：'+m.tip;}
+function showAnswer(show){$('#ecg-answer').hidden=!show;$('#ecg-hidden-hint').hidden=show;$('#ecg-reveal').hidden=show||!quiz;}
+function refresh(){time=6;drawTwelve();drawStrip();updateAnswer();showAnswer(!quiz)}
+function togglePlay(on){playing=on;$('#ecg-play').textContent=on?'❚❚ 暂停':'▶ 播放';if(frame)cancelAnimationFrame(frame);frame=null;prev=0;lastDraw=0;if(on)frame=requestAnimationFrame(tick)}
+function tick(t){if(!playing)return;if(!root.isConnected){togglePlay(false);return}if(prev)time+=Math.min((t-prev)/1000,.1);prev=t;if(t-lastDraw>42){drawStrip();lastDraw=t}frame=requestAnimationFrame(tick)}
+function pickQuiz(){const keys=Object.keys(modes).filter(k=>k!==active);active=keys[Math.floor(Math.random()*keys.length)];select.value=active;togglePlay(false);refresh()}
+select.addEventListener('change',()=>{active=select.value;togglePlay(false);refresh()});
+$('#ecg-play').addEventListener('click',()=>togglePlay(!playing));$('#ecg-step').addEventListener('click',()=>{togglePlay(false);time+=.2;drawStrip()});$('#ecg-reset').addEventListener('click',()=>{togglePlay(false);time=6;drawStrip()});
+$('#ecg-quiz').addEventListener('click',()=>{quiz=!quiz;$('#ecg-quiz').setAttribute('aria-pressed',String(quiz));$('#ecg-quiz').textContent=quiz?'退出练习':'遮答案练习';select.hidden=quiz;root.querySelector('label[for="ecg-rhythm"]').hidden=quiz;$('#ecg-new').hidden=!quiz;if(quiz)pickQuiz();else{select.value=active;showAnswer(true)}});
+$('#ecg-new').addEventListener('click',pickQuiz);$('#ecg-reveal').addEventListener('click',()=>showAnswer(true));
+refresh();
+})();
+</script>
+</section>

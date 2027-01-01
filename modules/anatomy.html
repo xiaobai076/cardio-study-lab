@@ -1,0 +1,230 @@
+<style>
+#anatomy-module {--ht-blue:#398bdc;--ht-red:#e75c73;--ht-accent:#efb64e; font-size:16px;color:var(--ink,#172b3b);max-width:1160px;margin:0 auto;padding:0 0 24px}
+#anatomy-module *{box-sizing:border-box}
+#anatomy-module h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;line-height:1.35}
+#anatomy-module h3{font-size:19px;margin:0 0 12px}
+#anatomy-module p{line-height:1.65;margin:7px 0}
+#anatomy-module .ht-hint{color:var(--ink2,#536579);line-height:1.55;font-size:14px}
+#anatomy-module .ht-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin:16px 0}
+#anatomy-module .ht-card{background:var(--panel,#fff);border:1px solid var(--line,#dce3eb);border-radius:14px;padding:16px;min-width:0}
+#anatomy-module .ht-canvasbox{position:relative;border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#18334a,#071724 75%);border:1px solid #42617a}
+#anatomy-module canvas{display:block;width:100%;height:clamp(320px,53vw,470px);touch-action:pan-y;cursor:grab}
+#anatomy-module canvas:active{cursor:grabbing}
+#anatomy-module .ht-canvascaption{position:absolute;top:10px;left:12px;right:12px;font-size:13px;color:#d5e2ef;display:flex;justify-content:space-between;pointer-events:none}
+#anatomy-module .ht-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#anatomy-module label{font-weight:600}
+#anatomy-module input[type="range"]{flex:1;min-width:80px;max-width:200px;accent-color:#367ecc}
+#anatomy-module button{font:inherit;font-size:15px;min-height:44px;border:1px solid var(--line,#c5d5e3);background:var(--panel,#fff);color:inherit;border-radius:9px;padding:7px 11px;cursor:pointer}
+#anatomy-module button:focus-visible{outline:2px solid #4697dd;outline-offset:2px}
+#anatomy-module button[aria-pressed="true"],#anatomy-module .ht-picked{border-color:#e4a530;background:rgba(240,180,65,.15);font-weight:bold;box-shadow:inset 0 0 0 1px #e4a530}
+#anatomy-module .ht-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#anatomy-module .ht-part{border-left:4px solid var(--part-color,#cc8a42)!important;text-align:left;line-height:1.3}
+#anatomy-module .ht-part strong{font-size:15px}
+#anatomy-module .ht-part small{display:block;font-size:12px;opacity:.8;margin-top:4px}
+#anatomy-module .ht-detail{padding:13px;border-radius:10px;background:var(--panel2,#eef5fb);margin-top:13px;min-height:142px;line-height:1.7}
+#anatomy-module .ht-detail strong{font-size:19px;display:block}
+#anatomy-module .ht-detail .ht-hook{color:var(--ink2,#51687a);margin-top:6px;font-size:14px}
+#anatomy-module .ht-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:9px;margin:14px 0}
+#anatomy-module .ht-flow button{position:relative;min-height:66px;font-size:14px;line-height:1.4;padding:8px;border:1px solid var(--line,#cad7e2);text-align:center}
+#anatomy-module .ht-flow button .ht-count{display:block;font-size:11px;opacity:.75;line-height:1.1;margin-bottom:4px}
+#anatomy-module .ht-flow button.ht-low{border-bottom:4px solid var(--ht-blue)}
+#anatomy-module .ht-flow button.ht-high{border-bottom:4px solid var(--ht-red)}
+#anatomy-module .ht-flow button.ht-exchange{border-bottom:4px solid #a474cb}
+#anatomy-module .ht-flow button.ht-current{border-color:#e4a530;background:rgba(240,180,65,.13);box-shadow:0 0 0 1px #e4a530}
+#anatomy-module .ht-flow button.ht-current::after{position:absolute;top:7px;right:7px;content:"";width:8px;height:8px;border-radius:50%;background:#e8a52d;box-shadow:0 0 0 4px rgba(232,165,45,.2)}
+#anatomy-module .ht-flow-info{padding:11px 13px;border-left:4px solid var(--ht-accent);background:var(--panel2,#eef5fb);border-radius:5px}
+#anatomy-module .ht-legend{display:flex;flex-wrap:wrap;gap:13px;font-size:14px;margin:10px 0;color:var(--ink2,#536579)}
+#anatomy-module .ht-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot);margin-right:5px}
+#anatomy-module .ht-quiz{display:grid;gap:8px}
+#anatomy-module .ht-qoptions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#anatomy-module .ht-qfeedback{min-height:46px;padding:9px;border-radius:7px;background:var(--panel2,#eef5fb);line-height:1.6}
+#anatomy-module .ht-source{font-size:13px;color:var(--ink2,#536579);padding:12px 0;line-height:1.55}
+#anatomy-module .ht-source a{color:inherit;text-decoration:underline}
+@media(max-width:760px){#anatomy-module .ht-grid{grid-template-columns:1fr}#anatomy-module .ht-card{padding:13px}#anatomy-module .ht-flow{grid-template-columns:repeat(3,minmax(0,1fr))}#anatomy-module canvas{height:clamp(320px,88vw,410px)}}
+</style>
+<div id="anatomy-module">
+  <h2>心脏三维解剖与血流路线</h2>
+  <p class="ht-hint">先分清左右，再沿静脉、心房、心室、瓣膜和动脉追踪完整循环。这里是原创简化三维空间模型，<strong>不是 CT 重建或真实解剖比例</strong>，仅用于理解空间关系和血流方向。</p>
+  <div class="ht-grid">
+    <article class="ht-card">
+      <h3>可旋转心脏模型</h3>
+      <div class="ht-canvasbox"><canvas id="ht-canvas" aria-label="可拖动旋转的简化三维心脏和大血管模型"></canvas><div class="ht-canvascaption"><span id="ht-camera-label">前面观｜患者右侧在图左</span><span>拖动 / 滑块旋转</span></div></div>
+      <div class="ht-controls"><label for="ht-rotate">水平旋转</label><input id="ht-rotate" type="range" min="-180" max="180" value="0" step="1"><button id="ht-reset">前面观</button><button id="ht-labels" aria-pressed="true">显示标注</button></div>
+      <div class="ht-legend"><span style="--dot:var(--ht-blue)">低氧血路线</span><span style="--dot:var(--ht-red)">富氧血路线</span><span style="--dot:var(--ht-accent)">当前选择</span></div>
+      <p class="ht-hint">心房与心室是抽象腔室；血管及瓣膜只展示示意连接，无法用于识别真实影像。</p>
+    </article>
+    <article class="ht-card">
+      <h3>点选结构与临床联系</h3>
+      <div class="ht-choice" id="ht-choices"></div>
+      <div class="ht-detail" id="ht-detail" aria-live="polite"></div>
+    </article>
+  </div>
+  <article class="ht-card">
+    <h3>一步走完整个循环</h3>
+    <p class="ht-hint">点任一步或播放血流。蓝色为相对低氧血，红色为相对富氧血；肺动脉和肺静脉的名称取决于流动方向而不是含氧量。</p>
+    <div class="ht-controls"><button id="ht-prev">上一步</button><button id="ht-play" aria-pressed="false">播放循环</button><button id="ht-next">下一步</button><button id="ht-flow-reset">回到起点</button><span id="ht-stepcount">1 / 13</span></div>
+    <div class="ht-flow" id="ht-flow"></div>
+    <div id="ht-flow-info" class="ht-flow-info" aria-live="polite"></div>
+    <p class="ht-hint">这是单个红细胞的路线示意，不是心动周期动画：正常情况下两侧心脏同时泵血，体循环与肺循环持续进行。</p>
+  </article>
+  <article class="ht-card" style="margin-top:14px">
+    <h3>闭卷回忆：下一个结构是什么？</h3>
+    <div class="ht-quiz"><p id="ht-qtext"></p><div id="ht-qoptions" class="ht-qoptions"></div><div id="ht-qfeedback" class="ht-qfeedback" aria-live="polite">先作答，再检查机制。</div><div class="ht-controls"><button id="ht-showanswer">查看答案</button><button id="ht-nextquestion">换一道</button></div></div>
+  </article>
+  <p class="ht-source">结构与循环的基础知识参考：<a href="https://www.heart.org/en/health-topics/heart-valve-problems-and-disease/about-heart-valves/" target="_blank" rel="noopener">美国心脏协会 · 心脏瓣膜与循环</a>。图形与交互为原创，不使用外部模型或图库。</p>
+</div>
+<script>
+(function(){
+ 'use strict';
+ const root=document.getElementById('anatomy-module'); if(!root)return;
+ const $=s=>root.querySelector(s);
+ const BLUE='#398bdc',RED='#e75c73',GOLD='#efb64e';
+ const parts={
+  ra:{name:'右心房',abbr:'RA · 回收体静脉血',color:BLUE,pos:[-1.02,-.35,.03],desc:'接收上、下腔静脉及冠状窦回流，经三尖瓣流入右心室。',hook:'右心房压力升高可伴颈静脉充盈。'},
+  rv:{name:'右心室',abbr:'RV · 泵向肺循环',color:BLUE,pos:[-.40,.69,.58],desc:'接受右房来血，经肺动脉瓣射入肺动脉干。位于心脏前方，构成大部分胸肋面。',hook:'右心功能障碍可使体静脉回流受阻，产生水肿。'},
+  la:{name:'左心房',abbr:'LA · 接收肺静脉血',color:RED,pos:[.61,-.58,-.62],desc:'接收来自肺的富氧血，经二尖瓣流入左心室；位于心脏后上方。',hook:'二尖瓣狭窄时左房压力升高，可能出现肺淤血。'},
+  lv:{name:'左心室',abbr:'LV · 泵向体循环',color:RED,pos:[.91,.73,-.19],desc:'经主动脉瓣将富氧血泵入主动脉。通常肌壁较右室厚，并参与构成心尖。',hook:'左室收缩或舒张障碍均可能导致心衰。'},
+  tv:{name:'三尖瓣',abbr:'TV · RA→RV',color:GOLD,pos:[-.88,.17,.20],desc:'连接右心房和右心室，舒张时允许充盈，收缩时防止回流。',hook:'三尖瓣反流可使收缩期血液回流至右房。'},
+  pv:{name:'肺动脉瓣',abbr:'PV · RV→PA',color:GOLD,pos:[-.32,-.55,.73],desc:'右室流出道的半月瓣，射血时开放，防止肺动脉血在舒张时倒流。',hook:'狭窄时右室射血受阻。'},
+  mv:{name:'二尖瓣',abbr:'MV · LA→LV',color:GOLD,pos:[.69,.08,-.45],desc:'连接左房和左室，舒张时开放，收缩时关闭。',hook:'狭窄多造成左室充盈受限，反流则造成左房容量负荷。'},
+  av:{name:'主动脉瓣',abbr:'AV · LV→Ao',color:GOLD,pos:[.26,-.48,-.05],desc:'位于左室流出道；收缩期开放使血液进入主动脉，舒张时关闭。',hook:'狭窄使左室后负荷增加；反流使舒张期血液倒流。'},
+  svc:{name:'上、下腔静脉',abbr:'SVC / IVC',color:BLUE,pos:[-1.31,-1.28,.03],desc:'收集体循环低氧血并回到右心房。',hook:'静脉血仍含氧，只是相对低于体动脉。'},
+  pa:{name:'肺动脉',abbr:'PA · 低氧血',color:BLUE,pos:[-.44,-1.38,.69],desc:'从右室流出，分出左、右肺动脉通向肺。正常情况下动脉内是相对低氧血。',hook:'肺动脉高压增加右心室射血负荷。'},
+  pvein:{name:'肺静脉',abbr:'PV · 富氧血',color:RED,pos:[1.32,-.60,-.78],desc:'将肺内气体交换后的富氧血送回左房，通常四支。',hook:'肺静脉属于静脉，但正常情况下含富氧血。'},
+  ao:{name:'主动脉',abbr:'Ao · 富氧血',color:RED,pos:[.59,-1.60,-.22],desc:'由左室发出，经过升主动脉、主动脉弓、降主动脉供应全身。',hook:'冠状动脉从主动脉根部发出。'},
+  cor:{name:'冠状动脉',abbr:'LCA / RCA',color:'#ffb28c',pos:[.42,.42,1.18],desc:'左、右冠状动脉从主动脉根部发出，向心肌供血；多数静脉血经冠状窦回右房。示意仅画代表性近端及前方分支。',hook:'冠状动脉粥样硬化使供氧受限；急性堵塞可能导致心梗。'}
+ };
+ const flow=[
+ ['svc','上、下腔静脉','low','体循环低氧血回流至腔静脉，汇入右心房。'],
+ ['ra','右心房','low','来自上、下腔静脉与冠状窦的血进入右心房。'],
+ ['tv','三尖瓣','low','经三尖瓣进入右心室。'],
+ ['rv','右心室','low','右室收缩，将血液泵向肺动脉。'],
+ ['pv','肺动脉瓣','low','血经肺动脉瓣流出右心室。'],
+ ['pa','肺动脉','low','低氧血通过肺动脉送往肺。'],
+ ['lung','肺毛细血管','exchange','在肺毛细血管发生气体交换，血液相对富氧。'],
+ ['pvein','肺静脉','high','来自肺的富氧血经肺静脉回到左房。'],
+ ['la','左心房','high','肺静脉的血汇入左心房。'],
+ ['mv','二尖瓣','high','血经二尖瓣进入左心室。'],
+ ['lv','左心室','high','左室收缩，推动血液进入主动脉。'],
+ ['av','主动脉瓣','high','血液经主动脉瓣进入主动脉。'],
+ ['ao','主动脉','high','主动脉分支将富氧血送往各器官。'],
+ ['body','全身毛细血管','exchange','组织利用氧和底物后，血液相对低氧，经体静脉流回。循环闭合。']
+ ];
+ let selected='lv',step=0,labels=true,playing=null,yaw=0,pitch=0;
+ const choices=$('#ht-choices');
+ for(const [id,p] of Object.entries(parts)){
+  const b=document.createElement('button');b.type='button';b.className='ht-part';b.dataset.part=id;b.style.setProperty('--part-color',p.color);b.innerHTML='<strong>'+p.name+'</strong><small>'+p.abbr+'</small>';b.addEventListener('click',()=>select(id,true));choices.appendChild(b);
+ }
+ const flowbox=$('#ht-flow');
+ flow.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='ht-'+f[2];b.innerHTML='<span class="ht-count">'+(i+1)+'</span>'+f[1];b.addEventListener('click',()=>setStep(i));flowbox.appendChild(b);});
+ function select(id,doRender=true){if(!parts[id])return;selected=id;choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===id)));const p=parts[id];$('#ht-detail').innerHTML='<strong>'+p.name+'</strong><p>'+p.desc+'</p><p class="ht-hook">临床联系：'+p.hook+'</p>';if(doRender)draw();}
+ function setStep(i){step=(i+flow.length)%flow.length;[...flowbox.children].forEach((b,j)=>{b.classList.toggle('ht-current',j===step);if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('#ht-stepcount').textContent=(step+1)+' / '+flow.length;$('#ht-flow-info').innerHTML='<strong>'+flow[step][1]+'</strong> · '+flow[step][3];if(parts[flow[step][0]])select(flow[step][0],false);else selected='';draw();}
+ function stop(){if(playing!==null)clearInterval(playing);playing=null;$('#ht-play').setAttribute('aria-pressed','false');$('#ht-play').textContent='播放循环';}
+ $('#ht-prev').addEventListener('click',()=>{stop();setStep(step-1)});$('#ht-next').addEventListener('click',()=>{stop();setStep(step+1)});$('#ht-flow-reset').addEventListener('click',()=>{stop();setStep(0)});
+ $('#ht-play').addEventListener('click',()=>{if(playing!==null){stop();return}$('#ht-play').textContent='暂停';$('#ht-play').setAttribute('aria-pressed','true');playing=setInterval(()=>setStep(step+1),1200)});
+ const c=$('#ht-canvas'),ctx=c.getContext('2d');
+ const faces=[],partAnchors={};
+ const add=(a,b,d,e,id,color)=>faces.push({v:[a,b,d,e],id,color});
+ const addTri=(a,b,d,id,color)=>faces.push({v:[a,b,d],id,color});
+ function ellipsoid(id,center,radii,color,tilt=0){
+  let arr=[];const N=20,M=14,co=Math.cos(tilt),si=Math.sin(tilt);
+  for(let j=0;j<=M;j++){
+    let row=[];let pp=Math.PI*j/M;
+    for(let i=0;i<=N;i++){let th=2*Math.PI*i/N;let x=radii[0]*Math.sin(pp)*Math.cos(th), y=radii[1]*Math.cos(pp), z=radii[2]*Math.sin(pp)*Math.sin(th);
+      row.push([center[0]+co*x-si*y,center[1]+si*x+co*y,center[2]+z]);}
+    arr.push(row);
+   }
+  for(let j=0;j<M;j++)for(let i=0;i<N;i++)add(arr[j][i],arr[j+1][i],arr[j+1][i+1],arr[j][i+1],id,color);
+ }
+ const norm=v=>{let m=Math.hypot(...v)||1;return v.map(a=>a/m)};
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+ function tube(id,path,r,color){
+  let rings=[];for(let j=0;j<path.length;j++){
+   const q=path[j],tangent=norm(sub(path[Math.min(path.length-1,j+1)],path[Math.max(0,j-1)]));
+   const ax=Math.abs(tangent[0])>.85?[0,1,0]:[1,0,0],u=norm(cross(tangent,ax)),v=norm(cross(tangent,u)),ring=[];
+   for(let a=0;a<=12;a++){const f=2*Math.PI*a/12;ring.push(q.map((d,k)=>d+r*(u[k]*Math.cos(f)+v[k]*Math.sin(f))));}
+   rings.push(ring);
+  }
+  for(let j=0;j<rings.length-1;j++)for(let k=0;k<12;k++)add(rings[j][k],rings[j+1][k],rings[j+1][k+1],rings[j][k+1],id,color);
+  [0,rings.length-1].forEach(j=>{for(let k=0;k<12;k++)addTri(path[j],rings[j][k],rings[j][k+1],id,color)});
+ }
+ function valve(id,pos,r,tilt=0){let ring=[];for(let i=0;i<=18;i++){let a=2*Math.PI*i/18;ring.push([pos[0]+r*Math.cos(a),pos[1]+Math.sin(a)*r*.33+tilt*r*Math.cos(a),pos[2]+r*Math.sin(a)])}tube(id,ring,.055,GOLD);}
+ // A deliberately spaced schematic: RA anatomical right, LA posterior, RV anterior, LV apex leftward.
+ ellipsoid('ra',parts.ra.pos,[.70,.63,.52],BLUE,-.11);
+ ellipsoid('rv',parts.rv.pos,[.87,.87,.63],BLUE,-.36);
+ ellipsoid('la',parts.la.pos,[.72,.56,.52],RED,.08);
+ ellipsoid('lv',parts.lv.pos,[.76,1.02,.65],RED,-.19);
+ valve('tv',parts.tv.pos,.43,-.13);valve('pv',parts.pv.pos,.30,.05);valve('mv',parts.mv.pos,.39,.04);valve('av',parts.av.pos,.29,-.12);
+ tube('svc',[[-1.18,-.39,.02],[-1.30,-.74,.02],[-1.39,-1.22,.02],[-1.4,-2.02,.02]],.24,BLUE);
+ tube('svc',[[-1.15,-.05,-.09],[-1.45,.37,-.40],[-1.55,.90,-.50]],.23,BLUE);
+ tube('pa',[[-.28,-.15,.70],[-.32,-.62,.75],[-.44,-1.12,.78],[-.55,-1.45,.62]],.25,BLUE);
+ tube('pa',[[-.55,-1.45,.62],[-.94,-1.51,.40],[-1.44,-1.36,.01],[-1.98,-1.26,-.13]],.20,BLUE);
+ tube('pa',[[-.55,-1.45,.62],[.05,-1.52,.51],[.62,-1.38,.16],[1.63,-1.24,-.17]],.20,BLUE);
+ tube('ao',[[.38,-.08,-.12],[.27,-.56,-.13],[.30,-1.07,-.14],[.51,-1.58,-.39],[.83,-1.80,-.58],[1.17,-1.70,-.81],[1.38,-1.30,-1.0],[1.40,-.67,-1.0]],.26,RED);
+ tube('ao',[[.54,-1.65,-.40],[.47,-2.04,-.43],[.34,-2.27,-.42]],.10,RED);
+ tube('ao',[[.83,-1.81,-.56],[.88,-2.15,-.54]],.09,RED);
+ tube('ao',[[1.1,-1.73,-.76],[1.30,-2.04,-.79]],.09,RED);
+ [[-1.65,-.57,-.98],[-1.62,-.10,-1.02],[1.83,-.60,-.94],[1.82,-.15,-.91]].forEach((q,i)=>tube('pvein',[[.57,-.52,-.8],[(q[0]+.57)*.5,(q[1]-.52)*.5,-1.04],q],.13,RED));
+ const COR='#ffb38d';
+ tube('cor',[[.29,-.50,-.09],[.24,-.37,.41],[.34,-.05,.91],[.45,.38,1.12],[.55,.90,1.00],[.66,1.43,.65]],.055,COR);
+ tube('cor',[[.34,-.05,.91],[.02,.15,1.07],[-.47,.33,1.04],[-1.07,.15,.62]],.051,COR);
+ tube('cor',[[.36,-.21,.58],[.95,-.13,.61],[1.34,.02,.48]],.047,COR);
+ const hcolors={};
+ function shade(hex,light){const n=parseInt(hex.slice(1),16);let out=[];for(const shift of [16,8,0])out.push(Math.round(Math.max(0,Math.min(255,((n>>shift)&255)*light))));return 'rgb('+out.join(',')+')'}
+ let CW=470,CH=400,scale=90;
+ function project(p){const r=yaw*Math.PI/180,t=pitch*Math.PI/180,co=Math.cos(r),si=Math.sin(r),cp=Math.cos(t),sp=Math.sin(t);let x=p[0]*co+p[2]*si,z=-p[0]*si+p[2]*co;let y=p[1]*cp-z*sp;z=p[1]*sp+z*cp;return [CW*.5+x*scale,CH*.53+(y+.24)*scale,z]}
+ let hit=[];
+ function draw(){
+  if(!ctx)return; const rect=c.getBoundingClientRect();if(rect.width<10||rect.height<10)return;
+  CW=rect.width;CH=rect.height;const dpr=Math.min(2,window.devicePixelRatio||1),ww=Math.round(CW*dpr),hh=Math.round(CH*dpr);
+  if(c.width!==ww||c.height!==hh){c.width=ww;c.height=hh}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,CW,CH);scale=Math.min(CW/4.95,CH/4.55);
+  const viewed=faces.map(f=>{const ps=f.v.map(project);return {f,ps,z:ps.reduce((a,p)=>a+p[2],0)/ps.length}});
+  viewed.sort((a,b)=>a.z-b.z);hit=[];
+  for(const {f,ps} of viewed){
+   let a=ps[0],b=ps[1],d=ps[2],v1=[(b[0]-a[0])/scale,(b[1]-a[1])/scale,b[2]-a[2]],v2=[(d[0]-a[0])/scale,(d[1]-a[1])/scale,d[2]-a[2]],n=norm(cross(v1,v2));
+   let light=.62+.36*Math.abs(n[2])+.16*Math.abs(n[1]);const isSel=f.id===selected;
+   ctx.beginPath();ctx.moveTo(a[0],a[1]);for(let k=1;k<ps.length;k++)ctx.lineTo(ps[k][0],ps[k][1]);ctx.closePath();ctx.fillStyle=shade(isSel?GOLD:f.color,light);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.8;ctx.stroke();
+   hit.push({id:f.id,ps});
+  }
+  if(labels){
+   const base=['ra','rv','la','lv','ao','pa'];const keys=[...new Set([...base,...(selected?[selected]:[])])];
+   const labs=keys.map(k=>({k,p:project(parts[k].pos)})).sort((a,b)=>a.p[1]-b.p[1]);
+   const slots=[[],[]];labs.forEach(q=>slots[q.p[0]<CW*.5?0:1].push(q));
+   slots.forEach((ls,side)=>{let y=43;ls.forEach((o,i)=>{let target=Math.max(y,Math.min(CH-36-(ls.length-i-1)*27,o.p[1]));y=target+28;const rx=side?CW-8:8,label=parts[o.k].name;
+    ctx.font=(o.k===selected?'bold ':'')+'12px sans-serif';let tw=ctx.measureText(label).width+12,bx=side?rx-tw:rx,by=target-10;
+    ctx.beginPath();ctx.moveTo(o.p[0],o.p[1]);ctx.lineTo(side?bx:bx+tw,target);ctx.strokeStyle=o.k===selected?GOLD:'#a5bfd1b0';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.arc(o.p[0],o.p[1],3,0,7);ctx.fillStyle=o.k===selected?GOLD:'#d5e2ef';ctx.fill();
+    ctx.fillStyle=o.k===selected?'#725320':'#172f40';ctx.fillRect(bx,by,tw,20);ctx.fillStyle='#eef6ff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label,bx+6,target);});
+   });
+  }
+ }
+ $('#ht-rotate').addEventListener('input',e=>{yaw=+e.target.value;updateCamera();draw()});
+ function updateCamera(){const near=Math.abs(yaw)<15;$('#ht-camera-label').textContent=near?'前面观｜患者右侧在图左':Math.abs(yaw)>165?'后面观｜接近背侧':'旋转 '+Math.round(yaw)+'°｜注意患者左右不变';$('#ht-rotate').value=Math.round(yaw)}
+ $('#ht-reset').addEventListener('click',()=>{yaw=pitch=0;updateCamera();draw()});
+ $('#ht-labels').addEventListener('click',()=>{labels=!labels;$('#ht-labels').setAttribute('aria-pressed',String(labels));$('#ht-labels').textContent=labels?'显示标注':'隐藏标注';draw()});
+ let drag=null;
+ c.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};if(e.pointerType==='mouse')c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!drag)return;if(e.pointerType!=='mouse'&&Math.abs(e.clientY-drag.startY)>Math.abs(e.clientX-drag.startX)*1.4){drag=null;return}if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5)return;
+  yaw=((yaw+(e.clientX-drag.x)*.65+540)%360)-180;pitch=Math.max(-32,Math.min(32,pitch+(e.clientY-drag.y)*.35));drag.x=e.clientX;drag.y=e.clientY;updateCamera();draw();});
+ function pointInside(pt,ps){let ins=false;for(let i=0,j=ps.length-1;i<ps.length;j=i++){let a=ps[i],b=ps[j];if(((a[1]>pt[1])!==(b[1]>pt[1]))&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])ins=!ins}return ins}
+ c.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6){const r=c.getBoundingClientRect(),pt=[e.clientX-r.left,e.clientY-r.top];for(let j=hit.length-1;j>=0;j--)if(pointInside(pt,hit[j].ps)){select(hit[j].id);break}}drag=null});
+ c.addEventListener('pointercancel',()=>drag=null);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw()).observe(c);else window.addEventListener('resize',draw);
+ const questions=[
+ ['右心房的血液直接经过哪个瓣膜？',['三尖瓣','二尖瓣','肺动脉瓣','主动脉瓣'],0,'右房与右室之间为三尖瓣。'],
+ ['正常肺静脉血最终首先到达哪里？',['右心房','左心房','左心室','肺动脉'],1,'肺静脉汇入左房，左房血随后经二尖瓣进入左室。'],
+ ['下列哪条血管正常情况下携带相对低氧血？',['主动脉','冠状动脉','肺动脉','肺静脉'],2,'肺动脉从右室流向肺，携带低氧血。'],
+ ['左室射血必须经过哪一瓣膜？',['二尖瓣','三尖瓣','肺动脉瓣','主动脉瓣'],3,'左室收缩期主动脉瓣开放，血进入主动脉。'],
+ ['哪个心腔位于心脏后上方，接受四支肺静脉来血（常见解剖）？',['左心房','右心室','右心房','左心室'],0,'左心房位于心脏后上方，收集肺静脉富氧血。'],
+ ['冠状动脉通常从哪里发出？',['肺动脉干','主动脉根部','上腔静脉','二尖瓣环'],1,'左右冠状动脉开口通常位于主动脉窦，向心肌供血。']
+ ];
+ let qi=0;
+ function question(){const q=questions[qi];$('#ht-qtext').textContent=q[0];$('#ht-qfeedback').textContent='先作答，再检查机制。';const box=$('#ht-qoptions');box.innerHTML='';q[1].forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.addEventListener('click',()=>{$('#ht-qfeedback').textContent=(i===q[2]?'✓ 正确！':'再想一想。正确答案：'+q[1][q[2]]+'。')+q[3];[...box.children].forEach((x,j)=>x.classList.toggle('ht-picked',j===q[2]));});box.appendChild(b)})}
+ $('#ht-showanswer').addEventListener('click',()=>{const q=questions[qi];$('#ht-qfeedback').textContent='正确答案：'+q[1][q[2]]+'。'+q[3];[...$('#ht-qoptions').children].forEach((x,j)=>x.classList.toggle('ht-picked',j===q[2]))});
+ $('#ht-nextquestion').addEventListener('click',()=>{qi=(qi+1)%questions.length;question()});
+ document.addEventListener('cardio:view',e=>{if(e.detail==='anatomy')window.requestAnimationFrame(draw);else stop()});
+ select('lv',false);setStep(0);question();window.requestAnimationFrame(draw);
+})();
+</script>

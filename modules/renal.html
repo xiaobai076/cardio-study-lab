@@ -1,0 +1,339 @@
+<section id="renal-module" aria-label="心肾联动与药理教学">
+<style>
+#renal-module{color:var(--ink,#edf2f8);font-family:var(--font-b,system-ui,sans-serif);font-size:16px;line-height:1.65}
+#renal-module .rn-shell{display:grid;gap:14px;max-width:1150px;margin:0 auto;padding:10px 0 22px}
+#renal-module .rn-card{background:var(--panel,#101720);border:1px solid var(--line,#2d3d49);border-radius:14px;padding:18px;min-width:0}
+#renal-module h2{font-family:inherit;font-size:clamp(23px,3vw,34px);line-height:1.22;margin:5px 0 8px}
+#renal-module h3{font-size:20px;margin:0 0 12px;font-family:inherit}
+#renal-module h4{font-size:16px;font-family:inherit;margin:0 0 5px}
+#renal-module p{margin:4px 0}
+#renal-module .rn-kicker{font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--forward,#40cbb3)}
+#renal-module .rn-muted{color:var(--ink2,#9ba9b7);font-size:14px}
+#renal-module .rn-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#renal-module button{font:inherit;border:1px solid var(--line,#30404c);border-radius:9px;background:var(--panel2,#1b2530);color:var(--ink,#edf2f8);cursor:pointer;padding:10px 12px;text-align:left;min-height:44px;line-height:1.4}
+#renal-module button:hover{border-color:var(--forward,#40cbb3)}
+#renal-module button:focus-visible,#renal-module a:focus-visible{outline:3px solid var(--ea,#80a6ff);outline-offset:3px}
+#renal-module button[aria-pressed="true"]{border-color:var(--forward,#40cbb3);box-shadow:inset 0 0 0 1px var(--forward,#40cbb3);font-weight:700}
+#renal-module .rn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#renal-module .rn-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:16px;align-items:center}
+#renal-module .rn-illustration{background:var(--inset,#0c1219);border:1px solid var(--line,#30404c);border-radius:12px;padding:6px;min-width:0}
+#renal-module .rn-illustration svg{display:block;width:100%;height:auto;max-height:260px}
+#renal-module .rn-chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#renal-module .rn-chip{display:inline-block;border:1px solid var(--line,#30404c);background:var(--panel2,#182332);border-radius:30px;padding:3px 9px;font-size:13px;color:var(--ink2,#9ba9b7)}
+#renal-module .rn-status{border:1px solid var(--line,#30404c);border-radius:9px;padding:10px;background:var(--panel2,#17212b);min-height:88px}
+#renal-module .rn-status strong{display:block;font-size:18px}
+#renal-module .rn-tag{font-size:13px;color:var(--ink2,#9ba9b7)}
+#renal-module .rn-up{color:var(--accent,#ff6477)}
+#renal-module .rn-down{color:var(--ea,#6b93ff)}
+#renal-module .rn-neutral{color:var(--forward,#40cbb3)}
+#renal-module .rn-path{display:grid;gap:16px}
+#renal-module .rn-lane{padding:12px;border-radius:11px;border:1px solid var(--line,#30404c);background:var(--inset,#0c1219)}
+#renal-module .rn-lane-head{font-weight:700;color:var(--ink2,#9ba9b7);margin-bottom:8px;font-size:14px}
+#renal-module .rn-flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
+#renal-module .rn-flow button{flex:1 1 110px;font-size:14px;text-align:center;padding:10px;position:relative}
+#renal-module .rn-flow .rn-arrow{align-self:center;color:var(--ink3,#708399);font-weight:700}
+#renal-module .rn-flow button.rn-target{border:2px solid var(--ea,#659cff);background:var(--panel2,#1a3046)}
+#renal-module .rn-flow button.rn-picked{border-style:dashed}
+#renal-module .rn-explain{padding:12px;border-radius:10px;background:var(--inset,#111a23);border-left:3px solid var(--forward,#40cbb3);margin-top:12px}
+#renal-module .rn-drugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#renal-module .rn-drugs button b{display:block;font-size:16px}
+#renal-module .rn-drugs button span{display:block;color:var(--ink2,#9ba9b7);font-size:13px;margin-top:4px}
+#renal-module .rn-result{display:grid;gap:8px;margin:10px 0}
+#renal-module .rn-row{display:grid;grid-template-columns:minmax(95px,.8fr) minmax(0,1.6fr);gap:10px;border-bottom:1px solid var(--line,#30404c);padding:7px 0}
+#renal-module .rn-row:last-child{border:none}
+#renal-module .rn-caution{border:1px solid var(--line,#30404c);border-left:3px solid var(--edpvr,#efbb5b);border-radius:8px;background:var(--inset,#111a23);padding:12px;margin-top:12px;color:var(--ink2,#9ba9b7)}
+#renal-module .rn-caution b{color:var(--edpvr,#efbb5b)}
+#renal-module .rn-answers{display:grid;gap:8px;margin:12px 0}
+#renal-module .rn-qgood{border-color:var(--forward,#40cbb3)!important}
+#renal-module .rn-qwrong{border-color:var(--accent,#ff6477)!important}
+#renal-module .rn-nav{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+#renal-module .rn-link{display:block;color:var(--ea,#80a6ff);margin-top:5px;overflow-wrap:anywhere}
+#renal-module details summary{cursor:pointer;color:var(--ink2,#9ba9b7);font-weight:700;padding:8px 0}
+@media(max-width:640px){
+#renal-module .rn-card{padding:14px}
+#renal-module .rn-grid,#renal-module .rn-hero{grid-template-columns:1fr}
+#renal-module .rn-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#renal-module .rn-drugs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#renal-module .rn-flow button{flex-basis:90px}
+#renal-module .rn-flow .rn-arrow{font-size:12px}
+#renal-module .rn-illustration svg{max-height:235px}
+}
+</style>
+
+<div class="rn-shell">
+  <div class="rn-card">
+    <div class="rn-kicker">西综基础串联 · 生理 → 病理生理 → 心内科 → 药理</div>
+    <h2>心脏不好，为什么肾脏反而开始“囤水”？</h2>
+    <p class="rn-muted">先选一个虚拟病理场景，再追踪心脏、血管与肾脏的因果关系。最后选择一个药物类别，看它切断哪里。这里展示的是典型机制，不是个体化计算或治疗方案。</p>
+    <div class="rn-tabs" role="group" aria-label="选择模拟场景">
+      <button type="button" data-rn-scenario="normal" aria-pressed="false">正常循环</button>
+      <button type="button" data-rn-scenario="left" aria-pressed="true">左心衰</button>
+      <button type="button" data-rn-scenario="right" aria-pressed="false">右心衰</button>
+      <button type="button" data-rn-scenario="htn" aria-pressed="false">高血压</button>
+    </div>
+    <div class="rn-hero">
+      <div>
+        <h3 data-rn-title></h3>
+        <p data-rn-summary></p>
+        <div class="rn-chiprow" data-rn-chips></div>
+        <div class="rn-explain" data-rn-key></div>
+      </div>
+      <div class="rn-illustration">
+        <svg viewBox="0 0 330 236" role="img" aria-label="心脏、全身动脉、肺循环、静脉及肾脏示意图">
+          <defs>
+            <marker id="rn-arrow-a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e34f64"/></marker>
+            <marker id="rn-arrow-v" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#6d95ed"/></marker>
+          </defs>
+          <rect x="111" y="76" width="108" height="54" rx="12" fill="#d13b56" opacity=".12"/>
+          <path d="M165 113C148 92 133 105 139 119C145 132 165 143 165 143C165 143 189 131 191 118C193 102 175 99 165 113Z" fill="#da5269" stroke="#f6a4b6" stroke-width="1.2"/>
+          <path d="M165 110V139" stroke="#eed2d9" stroke-width="1.3"/>
+          <text x="165" y="94" text-anchor="middle" fill="var(--ink,#edf2f8)" font-size="12">心脏</text>
+          <g data-rn-organ="lung">
+            <path d="M164 31C157 14 145 14 138 29L127 52C123 65 140 68 158 55L164 43Z" fill="#8f70aa" stroke="var(--ink2,#9ba9b7)"/>
+            <path d="M167 31C173 14 185 14 193 29L205 52C207 65 188 68 172 55L167 43Z" fill="#8f70aa" stroke="var(--ink2,#9ba9b7)"/>
+            <text x="165" y="10" fill="var(--ink,#edf2f8)" font-size="12" text-anchor="middle">肺</text>
+          </g>
+          <path d="M149 105C108 84 119 48 137 48" fill="none" stroke="#6d95ed" stroke-width="3" marker-end="url(#rn-arrow-v)"/>
+          <path d="M194 49C216 73 211 93 182 107" fill="none" stroke="#e34f64" stroke-width="3" marker-end="url(#rn-arrow-a)"/>
+          <path d="M184 133C226 140 280 148 285 171" fill="none" stroke="#e34f64" stroke-width="3" marker-end="url(#rn-arrow-a)"/>
+          <path d="M268 188C234 209 203 218 165 214" fill="none" stroke="#6d95ed" stroke-width="3" marker-end="url(#rn-arrow-v)"/>
+          <path d="M145 214C81 218 41 186 44 148C45 136 94 127 146 120" fill="none" stroke="#6d95ed" stroke-width="3" marker-end="url(#rn-arrow-v)"/>
+          <path d="M180 139L180 170" fill="none" stroke="#e34f64" stroke-width="3" marker-end="url(#rn-arrow-a)"/>
+          <path d="M151 179L151 211" fill="none" stroke="#6d95ed" stroke-width="3" marker-end="url(#rn-arrow-v)"/>
+          <g data-rn-organ="kidney">
+            <path d="M149 165C120 145 118 186 133 197C145 204 160 190 155 180C145 185 141 174 149 165Z" fill="#b66c82" stroke="var(--ink2,#9ba9b7)"/>
+            <path d="M181 165C211 145 213 186 197 197C184 204 171 190 176 180C186 185 189 174 181 165Z" fill="#b66c82" stroke="var(--ink2,#9ba9b7)"/>
+            <text x="165" y="230" fill="var(--ink,#edf2f8)" font-size="12" text-anchor="middle">肾脏：调容量</text>
+          </g>
+          <g data-rn-organ="systemic">
+            <rect x="259" y="174" width="53" height="23" rx="6" fill="var(--panel2,#1a2530)" stroke="var(--ink2,#9ba9b7)"/>
+            <text x="285" y="189" fill="var(--ink,#edf2f8)" font-size="11" text-anchor="middle">全身组织</text>
+          </g>
+          <g data-rn-organ="venous"><text x="30" y="130" fill="#83a9ff" font-size="12">静脉</text></g>
+          <text x="245" y="132" fill="#f08091" font-size="12">动脉</text>
+          <g data-rn-warning></g>
+        </svg>
+        <p class="rn-muted" data-rn-organ-caption>解剖位置仅为示意；红色动脉血、蓝色静脉血代表氧合趋势，不是血液的真实颜色。</p>
+      </div>
+    </div>
+  </div>
+  <div class="rn-card">
+    <div class="rn-nav"><h3>① 场景中的关键变化</h3><span class="rn-muted">相对正常循环 · 方向示意</span></div>
+    <div class="rn-grid" data-rn-states></div>
+  </div>
+  <div class="rn-card">
+    <h3>② 追踪代偿机制：从心脏到肾脏</h3>
+    <p class="rn-muted">点因果链中的任意节点查看解释。蓝色边框会标出所选药物的主要教学靶点。高血压的病因多样，不代表该链在全部患者中均激活。</p>
+    <div class="rn-path">
+      <div class="rn-lane">
+        <div class="rn-lane-head">快反应 · 交感神经</div>
+        <div class="rn-flow">
+          <button type="button" data-rn-node="sense">有效动脉充盈不足</button><span class="rn-arrow">→</span>
+          <button type="button" data-rn-node="symp">交感兴奋</button><span class="rn-arrow">→</span>
+          <button type="button" data-rn-node="tone">心率/收缩力及血管张力↑</button>
+        </div>
+      </div>
+      <div class="rn-lane">
+        <div class="rn-lane-head">容量与血压调节 · RAAS</div>
+        <div class="rn-flow">
+          <button type="button" data-rn-node="renin">肾素释放</button><span class="rn-arrow">→</span>
+          <button type="button" data-rn-node="ang">Ang II 作用</button><span class="rn-arrow">→</span>
+          <button type="button" data-rn-node="aldo">醛固酮作用</button><span class="rn-arrow">→</span>
+          <button type="button" data-rn-node="retain">肾保钠保水</button>
+        </div>
+      </div>
+      <div class="rn-lane">
+        <div class="rn-lane-head">长期负反馈失衡 · 淤血循环</div>
+        <div class="rn-flow">
+          <button type="button" data-rn-node="volume">容量增加</button><span class="rn-arrow">→</span>
+          <button type="button" data-rn-node="congest">充盈压/静脉淤血↑</button><span class="rn-arrow">→</span>
+          <button type="button" data-rn-node="kidney">肾灌注压力梯度下降</button>
+        </div>
+      </div>
+    </div>
+    <div class="rn-explain" aria-live="polite"><h4 data-rn-node-title>先看这个矛盾</h4><p data-rn-node-info>心衰时身体总体可能水钠过多，但动脉侧的有效充盈仍不足。肾脏因此可能继续保钠保水，形成恶性循环。</p></div>
+    <p class="rn-muted" style="margin-top:9px">Ang II = 血管紧张素 II。RAAS = 肾素-血管紧张素-醛固酮系统；图为概念链，不表示只有一条反馈路径。</p>
+  </div>
+  <div class="rn-card">
+    <h3>③ 药理实验 · 选择一个干预靶点</h3>
+    <p class="rn-muted">一次只比较一种机制，避免把不同药物想成可以简单叠加。再次点击已选类别可取消，切换场景亦会重置。</p>
+    <div class="rn-drugs" role="group" aria-label="选择单个药物机制">
+      <button type="button" data-rn-drug="loop" aria-pressed="false"><b>袢利尿剂</b><span>髓袢升支粗段</span></button>
+      <button type="button" data-rn-drug="raas" aria-pressed="false"><b>ACEI / ARB</b><span>Ang II 生成/作用</span></button>
+      <button type="button" data-rn-drug="beta" aria-pressed="false"><b>β 受体阻滞剂</b><span>交感神经效应</span></button>
+      <button type="button" data-rn-drug="mra" aria-pressed="false"><b>MRA</b><span>盐皮质激素受体</span></button>
+      <button type="button" data-rn-drug="sglt2" aria-pressed="false"><b>SGLT2 抑制剂</b><span>近端小管重吸收</span></button>
+      <button type="button" data-rn-reset><b>清除干预</b><span>返回原场景</span></button>
+    </div>
+    <div class="rn-explain" data-rn-drug-detail aria-live="polite"></div>
+    <div class="rn-result" data-rn-result></div>
+    <div class="rn-caution" data-rn-risk></div>
+  </div>
+  <div class="rn-card">
+    <div class="rn-nav"><h3>④ 闭卷小练习</h3><span class="rn-muted" data-rn-quiz-progress></span></div>
+    <p data-rn-question></p>
+    <div class="rn-answers" data-rn-answers></div>
+    <div data-rn-feedback aria-live="polite"></div>
+    <div class="rn-nav" style="margin-top:10px">
+      <button type="button" data-rn-next>下一题 / 循环训练</button>
+      <span class="rn-muted" data-rn-score></span>
+    </div>
+  </div>
+  <div class="rn-card">
+    <h3>教学边界与参考</h3>
+    <p class="rn-muted">本模块为原创的定性学习器，所有箭头都仅表示选定机制中的一般方向。模型不计算血压、心输出量、剂量、eGFR、疗效或血钾数值。不用于诊断、自行用药或更改医嘱。药物选择需结合具体心衰类型、血压、肾功能、电解质和指南，由临床医生判断。</p>
+    <details><summary>查看生理与药理参考资料</summary>
+      <a class="rn-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7152415/" target="_blank" rel="noopener noreferrer">肾素-血管紧张素-醛固酮系统（肾脏调节机制综述）</a>
+      <a class="rn-link" href="https://www.heart.org/en/health-topics/heart-failure/treatment-options-for-heart-failure/medications-used-to-treat-heart-failure" target="_blank" rel="noopener noreferrer">美国心脏协会（AHA）：心衰药物及作用</a>
+      <a class="rn-link" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc" target="_blank" rel="noopener noreferrer">DailyMed：螺内酯官方药品说明（MRA）</a>
+      <a class="rn-link" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac3370ae-7057-48e7-9e04-9fb406baf81c" target="_blank" rel="noopener noreferrer">DailyMed：达格列净官方药品说明（SGLT2）</a>
+      <a class="rn-link" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12d6fe7e-b5a2-4d49-9a06-a6150234d061" target="_blank" rel="noopener noreferrer">DailyMed：赖诺普利官方药品说明（ACEI）</a>
+    </details>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('renal-module');
+  if(!root || root.dataset.rnInit) return;
+  root.dataset.rnInit='1';
+  const $=s=>root.querySelector(s), $$=s=>Array.from(root.querySelectorAll(s));
+  const scenarios={
+    normal:{title:'正常循环：心与肾保持动态平衡',summary:'心脏把血液送往全身，肾脏根据有效循环和盐负荷调节排出。回流、心输出量与排泄达到相对平衡。',chips:['动脉灌注充分','排钠稳态','回流通畅'],key:'理解稳态：心输出量 = 每搏量 × 心率；血压受心输出量与外周阻力共同影响。长期容量平衡还离不开肾脏。',caption:'正常循环示意；肾素和交感并非完全关闭，而是随生理状态动态调节。',states:[['有效动脉灌注','相对稳定','neutral','满足组织代谢需求'],['肺/体静脉压力','相对稳定','neutral','无病理性淤血的示意'],['神经体液反应','基础调节','neutral','RAAS、交感随需求调整'],['水钠状态','出入平衡','neutral','摄入与排泄动态匹配']]},
+    left:{title:'左心衰：前向灌注不足，后向肺淤血',summary:'以典型左心泵功能受损为例。左心排血能力不足或充盈压升高，血液向肺循环上游淤积；有效动脉充盈可能不足，肾脏开始保钠保水。',chips:['肺静脉压↑','呼吸困难','可能端坐呼吸'],key:'西综重点：左心衰主要表现为肺淤血，不能简单把心衰等同于“心输出量一定低”。心脏充盈压升高也可造成淤血。',caption:'肺部高亮：典型左心衰首先关注肺静脉/肺毛细血管淤血。',warning:'lung',states:[['心输出量/有效充盈','可能降低','down','低输出型左心衰更明显'],['肺循环淤血','倾向增加','up','左房压力可向肺静脉传递'],['交感/RAAS','可能亢进','up','代偿感知动脉充盈不足'],['容量和肾淤血','倾向增加','up','水钠潴留可加重淤血']]},
+    right:{title:'右心衰：血液在体静脉端淤积',summary:'以孤立性右心泵功能受损为例。右心不能充分将体静脉回流送入肺循环，系统静脉压升高，肾静脉淤血使肾脏压力梯度下降。',chips:['体静脉压↑','颈静脉怒张','下肢水肿 / 腹水'],key:'西综重点：右心衰主要表现为体循环静脉淤血；高肾静脉压也能损伤肾功能，不能只盯着动脉低灌注。合并左心衰时常有两类淤血。',caption:'全身静脉回流及肾周高亮：关注体静脉及肾静脉压力升高。',warning:'venous',states:[['前向肺血流/左心充盈','可能降低','down','可影响全身灌注'],['体静脉淤血','明显增加','up','肾静脉、肝、下肢可受影响'],['肾有效灌注梯度','可能降低','down','肾动脉压和肾静脉压共同影响'],['交感/RAAS与水钠','可能增加','up','进一步加重容量负担']]},
+    htn:{title:'高血压：从外周阻力理解左心后负荷',summary:'本场景仅展示典型持续性高外周阻力并可能伴盐水负荷增加的高血压，不代表所有病因。左心射血面临更大压力负担，长期可发生肥厚及舒张功能异常。',chips:['后负荷↑','左心耗功↑','长期重构风险'],key:'西综重点：高血压既可有阻力增高也可有容量因素；原发性高血压肾素水平并不总是升高，不能见高血压就断言 RAAS 亢进。',caption:'动脉负荷高亮，表示典型阻力型高血压假设下的后负荷增加。',warning:'systemic',states:[['系统动脉压力','升高','up','按场景定义'],['左心后负荷','增加','up','射血所需压力更高'],['交感/RAAS','因病因不同而异','neutral','可高、正常或低'],['容量负荷','因病因不同而异','neutral','盐敏感型可增加']]}
+  };
+  const nodes={
+    sense:['有效动脉充盈不足','心脏泵血不足或血液分布异常，使动脉压力感受器、肾脏等感到有效充盈下降。总体血容量与有效动脉充盈并不总是同向。'],
+    symp:['交感兴奋','压力感受器牵张减少时，交感可反射性增强；除加快心率、提高收缩力和增加血管张力外，肾交感 β₁ 信号还能促进肾素释放。'],
+    tone:['心率、收缩力及血管张力','短期交感代偿有助维持血压与重要器官灌注；持续过度活化会增加耗氧、压力负荷与重构风险。'],
+    renin:['肾素释放','肾灌注不足、致密斑 NaCl 输送减少或 β₁ 刺激促进肾小球旁细胞释放肾素，启动 RAAS。肾素将血管紧张素原切割为 Ang I。'],
+    ang:['血管紧张素 II','ACE 将 Ang I 转化为 Ang II；Ang II 经 AT₁ 受体促进血管收缩、钠重吸收及醛固酮释放。ACEI 与 ARB 的阻断环节不同。'],
+    aldo:['醛固酮作用','Ang II 等刺激肾上腺皮质球状带分泌醛固酮。它作用于远端肾单位的盐皮质激素受体，增强钠重吸收及钾排泄。'],
+    retain:['肾保钠保水','肾小管重吸收钠增加，水随之潴留；还受饮水、ADH 和其他反馈影响。各段肾小管承担不同转运任务，利尿药靶点不同。'],
+    volume:['容量增加','保钠保水短期可能帮助维持循环；持续容量增加可提高静脉回流与心脏充盈压，并加剧淤血。'],
+    congest:['充盈压、静脉淤血升高','左心充盈压升高倾向肺淤血；右心/系统静脉压力升高倾向体循环、肝与肾静脉淤血。实际左右心衰常同时存在。'],
+    kidney:['肾灌注压力梯度下降','肾脏不仅依赖进入的动脉压，还受到流出的静脉压力影响。低动脉有效灌注和高静脉压力都可能降低肾灌注压力梯度；GFR 同时受其他因素调节。']
+  };
+  const drugs={
+    loop:{name:'袢利尿剂（示例：呋塞米）',target:['retain','volume'],mechanism:'阻断髓袢升支粗段 Na⁺-K⁺-2Cl⁻ 同向转运体（NKCC2），减少 NaCl 重吸收。',changes:[['排钠、排水','↑','up','尿中排钠排水倾向增加'],['容量/充盈压','↓','down','有淤血时可减少容量负荷，缓解淤血'],['血钾','可↓','down','远端输送和钾排泄增加，存在低钾风险']],risk:'低钾、低镁、低容量、低血压及肾功能变化。利尿缓解症状不等于一定改善所有长期结局。'},
+    raas:{name:'ACEI / ARB',target:['ang','aldo'],mechanism:'ACEI 减少 Ang II 生成；ARB 阻断 AT₁ 受体。两者均减弱 Ang II 的相应作用，但不能把它们作为一组叠加使用。',changes:[['Ang II 相关血管张力','↓','down','系统血管阻力及后负荷倾向下降'],['醛固酮介导的保钠作用','↓','down','保钠保水倾向减弱'],['血钾','可↑','up','醛固酮作用减弱可减少钾排泄']],risk:'高钾、低血压及肌酐变化；ACEI 另有干咳、血管性水肿风险。ACEI 与 ARB 不常规合用，不能仅看模型决定选药。'},
+    beta:{name:'β 受体阻滞剂（交感效应）',target:['symp','tone','renin'],mechanism:'减弱 β 受体介导的交感效应，特别是 β₁ 相关的心率、收缩及肾素分泌反应（类别内药理并非完全一致）。',changes:[['心率','倾向↓','down','窦房结交感响应减弱'],['β₁介导的肾素释放','↓','down','RAAS 的部分交感刺激减少'],['短期收缩力','倾向↓','down','并非立即提高输出量；慢性稳定心衰中的长期获益机制不同']],risk:'心动过缓、低血压、传导异常；非选择性药物可加重支气管痉挛。急性失代偿需由医生评估，不能自行加减或停药。'},
+    mra:{name:'MRA（示例：螺内酯）',target:['aldo','retain'],mechanism:'拮抗盐皮质激素受体，主要阻断醛固酮在远端肾单位等部位的效应，不等于直接减少醛固酮浓度。',changes:[['醛固酮受体效应','↓','down','限制相关保钠及组织效应'],['排钠和排水','倾向↑','up','保钠作用减弱，但不是强效袢利尿剂的替代'],['血钾','可↑','up','钾排泄减少，属于保钾机制']],risk:'高钾及肾功能变化；螺内酯还可能有乳房胀痛或男性乳房发育等。需要监测血钾和肾功能。'},
+    sglt2:{name:'SGLT2 抑制剂（示例：达格列净）',target:['retain','kidney'],mechanism:'抑制近端小管的 SGLT2，减少葡萄糖与钠的协同重吸收，使尿糖增加、远端钠输送增加，并产生一定渗透性利尿。',changes:[['肾小管葡萄糖重吸收','↓','down','尿糖排泄增加'],['水钠排泄','倾向↑','up','早期有一定利钠、渗透性利尿，长期存在代偿'],['心肾负荷','可能改善','neutral','心肾获益涉及多机制，不可简化成单纯强效利尿']],risk:'生殖道感染、容量不足及罕见酮症酸中毒（血糖并不一定很高）。肾功能与适用条件须由临床医生评估。'}
+  };
+  const contextual={
+    normal:'仅展示正常循环中单一药理靶点的理论方向；非用药指征。',
+    left:'本场景提示心衰的容量与神经体液机制；并非所有左心衰都适合每一类药，尤其是不同射血分数和失代偿阶段。',
+    right:'孤立右心衰的病因和血流动力学不同；右心高度依赖适当充盈，不能把左心衰治疗方案直接照搬。',
+    htn:'高血压病因和合并症多样，实际首选药物与临床指征需按指南及评估确定。'
+  };
+  const quizzes=[
+    {q:'为什么左心衰患者即使水肿，肾脏仍可能促使水钠潴留？',a:['由于所有水肿均表示动脉充盈过量','由于有效动脉充盈可能不足，神经体液代偿增强','由于心衰时醛固酮必然完全停止分泌','由于肾脏不受循环影响'],ok:1,e:'体内总水量过多与有效动脉充盈不足可以并存，RAAS 与交感代偿可能继续增强。'},
+    {q:'右心衰中，哪一项更能解释体静脉淤血对肾脏的影响？',a:['肾静脉压力升高可使肾灌注压力梯度减小','肾静脉压力升高会使肾动脉压必然等倍升高','右心衰只能引起肺淤血','右心衰不会影响肾脏'],ok:0,e:'不仅动脉侧压力下降会影响灌注，静脉侧压力升高也可减小肾脏灌注压力梯度。'},
+    {q:'在不考虑其他因素的机制教学中，袢利尿剂与 MRA 关于血钾的典型风险分别是？',a:['两者均低钾','两者均高钾','袢利尿剂低钾，MRA 高钾','袢利尿剂高钾，MRA 低钾'],ok:2,e:'袢利尿剂增加远端钠输送可促进排钾；MRA 拮抗醛固酮受体、减少排钾。实际血钾必须检查。'},
+    {q:'一位高血压患者的肾素水平是否一定升高？',a:['一定升高','一定降低','肾素与任何血压调节都无关','不一定，取决于病因及反馈状态'],ok:3,e:'原发性高血压的肾素可能高、正常或低；避免把模型中的一条代偿链当作所有患者的事实。'},
+    {q:'SGLT2 抑制剂最直接的肾小管靶点是什么？',a:['近端小管钠-葡萄糖协同转运','髓袢粗升支 NKCC2','集合管水通道 AQP2','血管紧张素转换酶'],ok:0,e:'SGLT2 位于近端小管，阻断后尿糖排泄增多、钠的近端重吸收减少。其心肾效应并非只来自利尿。'}
+  ];
+  let scenario='left',drug=null,node=null,quizIndex=0,responded=false,correct=0,answered=0;
+  function renderScenario(){
+    const v=scenarios[scenario];
+    $('[data-rn-title]').textContent=v.title;
+    $('[data-rn-summary]').textContent=v.summary;
+    $('[data-rn-key]').textContent=v.key;
+    $('[data-rn-organ-caption]').textContent=v.caption;
+    $('[data-rn-chips]').replaceChildren(...v.chips.map(t=>{const e=document.createElement('span');e.className='rn-chip';e.textContent=t;return e;}));
+    const grid=$('[data-rn-states]');
+    grid.replaceChildren(...v.states.map(row=>{
+      const e=document.createElement('div');e.className='rn-status';
+      const a=document.createElement('span');a.className='rn-tag';a.textContent=row[0];
+      const b=document.createElement('strong');b.className='rn-'+row[2];b.textContent=row[1];
+      const c=document.createElement('p');c.className='rn-muted';c.textContent=row[3];
+      e.append(a,b,c);return e;
+    }));
+    $$('[data-rn-scenario]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.rnScenario===scenario)));
+    $$('[data-rn-organ]').forEach(el=>{
+      const on=el.dataset.rnOrgan===v.warning || (scenario==='right'&&el.dataset.rnOrgan==='kidney');
+      el.style.filter=on?'drop-shadow(0 0 6px #f4af40)':'none';
+      el.style.opacity=on?'1':'.85';
+    });
+    const warnings=$('[data-rn-warning]');
+    warnings.replaceChildren();
+    const markerData=scenario==='left'?[[216,28,'肺淤血'],[216,43,'↑']]:scenario==='right'?[[27,161,'回流淤血'],[27,176,'↑']]:scenario==='htn'?[[244,104,'后负荷'],[244,119,'↑']]:[];
+    markerData.forEach(p=>{
+      const el=document.createElementNS('http://www.w3.org/2000/svg','text');el.setAttribute('x',p[0]);el.setAttribute('y',p[1]);el.setAttribute('font-size','12');el.setAttribute('font-weight','700');el.setAttribute('fill','#efb654');el.textContent=p[2];warnings.append(el);
+    });
+    renderDrug();
+  }
+  function updateTargets(){
+    const d=drug?drugs[drug]:null;
+    $$('[data-rn-node]').forEach(el=>{
+      el.classList.toggle('rn-target',Boolean(d&&d.target.includes(el.dataset.rnNode)));
+      el.classList.toggle('rn-picked',el.dataset.rnNode===node);
+      el.setAttribute('aria-pressed',String(el.dataset.rnNode===node));
+    });
+  }
+  function selectNode(key){
+    node=key;
+    $('[data-rn-node-title]').textContent=nodes[key][0];
+    $('[data-rn-node-info]').textContent=nodes[key][1];
+    updateTargets();
+  }
+  function renderDrug(){
+    $$('[data-rn-drug]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.rnDrug===drug)));
+    const box=$('[data-rn-drug-detail]'), result=$('[data-rn-result]'),risk=$('[data-rn-risk]');
+    box.replaceChildren();result.replaceChildren();risk.replaceChildren();
+    const h=document.createElement('h4'),p=document.createElement('p');
+    box.append(h,p);
+    if(!drug){
+      h.textContent='尚未选择干预：先做预测';
+      p.textContent='例如，若想减轻水钠潴留，哪一种药理靶点直接阻止肾小管重吸收？先想，再点击类别。';
+      risk.textContent=contextual[scenario];
+    } else {
+      const d=drugs[drug];h.textContent=d.name;p.textContent=d.mechanism;
+      d.changes.forEach(r=>{
+        const e=document.createElement('div');e.className='rn-row';
+        const a=document.createElement('b');a.textContent=r[0];
+        const b=document.createElement('div'),c=document.createElement('strong'),t=document.createTextNode('  '+r[3]);
+        c.className='rn-'+r[2];c.textContent=r[1];b.append(c,t);e.append(a,b);result.append(e);
+      });
+      const b=document.createElement('b');b.textContent='不良反应与边界：';
+      risk.append(b,document.createTextNode(d.risk));
+      const c=document.createElement('p');c.className='rn-muted';c.textContent=contextual[scenario];risk.append(c);
+    }
+    updateTargets();
+  }
+  function renderQuiz(){
+    const q=quizzes[quizIndex];responded=false;
+    $('[data-rn-quiz-progress]').textContent='第 '+(quizIndex+1)+' / '+quizzes.length+' 题';
+    $('[data-rn-question]').textContent=q.q;
+    $('[data-rn-feedback]').textContent='';
+    $('[data-rn-feedback]').className='';
+    $('[data-rn-score]').textContent='本轮 '+correct+' / '+answered+' 答对';
+    $('[data-rn-answers]').replaceChildren(...q.a.map((t,i)=>{
+      const el=document.createElement('button');el.type='button';el.dataset.rnAnswer=String(i);el.textContent=String.fromCharCode(65+i)+'．'+t;return el;
+    }));
+  }
+  root.addEventListener('click',function(e){
+    const btn=e.target.closest('button');if(!btn||!root.contains(btn))return;
+    if(btn.dataset.rnScenario){scenario=btn.dataset.rnScenario;drug=null;renderScenario();}
+    else if(btn.dataset.rnNode){selectNode(btn.dataset.rnNode);}
+    else if(btn.dataset.rnDrug){const k=btn.dataset.rnDrug;drug=drug===k?null:k;renderDrug();}
+    else if(btn.hasAttribute('data-rn-reset')){drug=null;renderDrug();}
+    else if(btn.hasAttribute('data-rn-answer')&&!responded){
+      const q=quizzes[quizIndex],i=Number(btn.dataset.rnAnswer);
+      responded=true;answered++;if(i===q.ok)correct++;
+      $$('[data-rn-answer]').forEach(el=>{if(Number(el.dataset.rnAnswer)===q.ok)el.classList.add('rn-qgood');});
+      if(i!==q.ok)btn.classList.add('rn-qwrong');
+      const feedback=$('[data-rn-feedback]');feedback.className='rn-explain';feedback.textContent=(i===q.ok?'答对！ ':'尚未答对。正确答案为 '+String.fromCharCode(65+q.ok)+'。 ')+q.e;
+      $('[data-rn-score]').textContent='本轮 '+correct+' / '+answered+' 答对';
+    } else if(btn.hasAttribute('data-rn-next')){
+      quizIndex=(quizIndex+1)%quizzes.length;if(quizIndex===0){correct=0;answered=0;}renderQuiz();
+    }
+  });
+  renderScenario();renderQuiz();
+})();
+</script>
+</section>
