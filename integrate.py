@@ -18,7 +18,7 @@ s=s.replace('<section class="view" id="view-learn">','<section class="view" id="
 labels=[('learn','章节导学'),('anatomy','心脏与循环'),('sim','血流动力学'),('ecg','心电图'),('renal','心肾机制'),('library','病例预设'),('reference','说明与来源')]
 nav='<nav class="nav" role="tablist" aria-label="学习模块">'+''.join(f'<button data-view="{k}" role="tab" aria-selected="{"true" if k=="learn" else "false"}"'+(' class="active"' if k=='learn' else '')+f'><span>{v}</span></button>' for k,v in labels)+'</nav>'
 s=re.sub(r'<nav class="nav" role="tablist".*?</nav>',lambda _:nav,s,count=1,flags=re.S)
-s=s.replace('循环系统学习实验室 <span class="v">1.0</span>','循环系统学习实验室 <span class="v">2.0</span>').replace('左心室压力－容积环</div>\n      </div>\n    </div>','五个互动实验 · 15章导学</div>\n      </div>\n    </div>',1)
+s=s.replace('循环系统学习实验室 <span class="v">1.0</span>','循环系统学习实验室 <span class="v">2.1</span>').replace('左心室压力－容积环</div>\n      </div>\n    </div>','五个互动实验 · 15章导学</div>\n      </div>\n    </div>',1)
 # Scope module style and override the upstream mobile rule that hides nav labels.
 style="""
 <style>

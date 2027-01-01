@@ -444,7 +444,7 @@ table.tt td strong{color:var(--ink)}
         </svg>
       </div>
       <div>
-        <div class="brand-name">循环系统学习实验室 <span class="v">2.0</span></div>
+        <div class="brand-name">循环系统学习实验室 <span class="v">2.1</span></div>
         <div class="brand-tag">五个互动实验 · 15章导学</div>
       </div>
     </div>
@@ -689,7 +689,7 @@ table.tt td strong{color:var(--ink)}
 #anatomy-module .ht-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin:16px 0}
 #anatomy-module .ht-card{background:var(--panel,#fff);border:1px solid var(--line,#dce3eb);border-radius:14px;padding:16px;min-width:0}
 #anatomy-module .ht-canvasbox{position:relative;border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#18334a,#071724 75%);border:1px solid #42617a}
-#anatomy-module canvas{display:block;width:100%;height:clamp(320px,53vw,470px);touch-action:pan-y;cursor:grab}
+#anatomy-module canvas{display:block;width:100%;height:clamp(360px,57vw,520px);touch-action:pan-y;cursor:grab}
 #anatomy-module canvas:active{cursor:grabbing}
 #anatomy-module .ht-canvascaption{position:absolute;top:10px;left:12px;right:12px;font-size:13px;color:#d5e2ef;display:flex;justify-content:space-between;pointer-events:none}
 #anatomy-module .ht-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
@@ -721,18 +721,18 @@ table.tt td strong{color:var(--ink)}
 #anatomy-module .ht-qfeedback{min-height:46px;padding:9px;border-radius:7px;background:var(--panel2,#eef5fb);line-height:1.6}
 #anatomy-module .ht-source{font-size:13px;color:var(--ink2,#536579);padding:12px 0;line-height:1.55}
 #anatomy-module .ht-source a{color:inherit;text-decoration:underline}
-@media(max-width:760px){#anatomy-module .ht-grid{grid-template-columns:1fr}#anatomy-module .ht-card{padding:13px}#anatomy-module .ht-flow{grid-template-columns:repeat(3,minmax(0,1fr))}#anatomy-module canvas{height:clamp(320px,88vw,410px)}}
+@media(max-width:760px){#anatomy-module .ht-grid{grid-template-columns:1fr}#anatomy-module .ht-card{padding:13px}#anatomy-module .ht-flow{grid-template-columns:repeat(3,minmax(0,1fr))}#anatomy-module canvas{height:clamp(350px,100vw,460px)}}
 </style>
 <div id="anatomy-module">
   <h2>心脏三维解剖与血流路线</h2>
-  <p class="ht-hint">先分清左右，再沿静脉、心房、心室、瓣膜和动脉追踪完整循环。这里是原创简化三维空间模型，<strong>不是 CT 重建或真实解剖比例</strong>，仅用于理解空间关系和血流方向。</p>
+  <p class="ht-hint">从心脏前面观、后面观以及剖面观察四腔、大血管及瓣膜的空间关系。原创教学三维网格，<strong>并非 CT/MRI 重建或真实解剖比例</strong>。</p>
   <div class="ht-grid">
     <article class="ht-card">
-      <h3>可旋转心脏模型</h3>
+      <h3>可旋转立体心脏 · 四腔与流出道</h3>
       <div class="ht-canvasbox"><canvas id="ht-canvas" aria-label="可拖动旋转的简化三维心脏和大血管模型"></canvas><div class="ht-canvascaption"><span id="ht-camera-label">前面观｜患者右侧在图左</span><span>拖动 / 滑块旋转</span></div></div>
-      <div class="ht-controls"><label for="ht-rotate">水平旋转</label><input id="ht-rotate" type="range" min="-180" max="180" value="0" step="1"><button id="ht-reset">前面观</button><button id="ht-labels" aria-pressed="true">显示标注</button></div>
+      <div class="ht-controls"><button id="ht-cut" aria-pressed="true">四腔剖面</button><button id="ht-outer" aria-pressed="false">心脏外观</button><button id="ht-focus-aorta">追踪左室→主动脉</button><button id="ht-focus-pulm">追踪右室→肺动脉</button></div><div class="ht-controls"><label for="ht-rotate">水平旋转</label><input id="ht-rotate" type="range" min="-180" max="180" value="0" step="1"><button id="ht-reset">前面观</button><button id="ht-labels" aria-pressed="true">显示标注</button></div>
       <div class="ht-legend"><span style="--dot:var(--ht-blue)">低氧血路线</span><span style="--dot:var(--ht-red)">富氧血路线</span><span style="--dot:var(--ht-accent)">当前选择</span></div>
-      <p class="ht-hint">心房与心室是抽象腔室；血管及瓣膜只展示示意连接，无法用于识别真实影像。</p>
+      <p class="ht-hint">剖面用红蓝区分血腔，展示左室较厚的肌壁、左右流出道、四瓣膜及管腔连续连接；外观显示心肌和冠状动脉。瓣叶是开放状态的示意，并非心动周期动画。</p>
     </article>
     <article class="ht-card">
       <h3>点选结构与临床联系</h3>
@@ -752,7 +752,7 @@ table.tt td strong{color:var(--ink)}
     <h3>闭卷回忆：下一个结构是什么？</h3>
     <div class="ht-quiz"><p id="ht-qtext"></p><div id="ht-qoptions" class="ht-qoptions"></div><div id="ht-qfeedback" class="ht-qfeedback" aria-live="polite">先作答，再检查机制。</div><div class="ht-controls"><button id="ht-showanswer">查看答案</button><button id="ht-nextquestion">换一道</button></div></div>
   </article>
-  <p class="ht-source">结构与循环的基础知识参考：<a href="https://www.heart.org/en/health-topics/heart-valve-problems-and-disease/about-heart-valves/" target="_blank" rel="noopener">美国心脏协会 · 心脏瓣膜与循环</a>。图形与交互为原创，不使用外部模型或图库。</p>
+  <p class="ht-source">结构与循环的基础知识参考：<a href="https://www.heart.org/en/health-topics/heart-valve-problems-and-disease/about-heart-valves/" target="_blank" rel="noopener">美国心脏协会 · 心脏瓣膜与循环</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy" target="_blank" rel="noopener">OpenStax · Heart Anatomy</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK559384/" target="_blank" rel="noopener">NCBI · Aortic Valve</a>。图形与交互为原创，不使用外部模型或图库。</p>
 </div>
 <script>
 (function(){
@@ -761,19 +761,22 @@ table.tt td strong{color:var(--ink)}
  const $=s=>root.querySelector(s);
  const BLUE='#398bdc',RED='#e75c73',GOLD='#efb64e';
  const parts={
-  ra:{name:'右心房',abbr:'RA · 回收体静脉血',color:BLUE,pos:[-1.02,-.35,.03],desc:'接收上、下腔静脉及冠状窦回流，经三尖瓣流入右心室。',hook:'右心房压力升高可伴颈静脉充盈。'},
-  rv:{name:'右心室',abbr:'RV · 泵向肺循环',color:BLUE,pos:[-.40,.69,.58],desc:'接受右房来血，经肺动脉瓣射入肺动脉干。位于心脏前方，构成大部分胸肋面。',hook:'右心功能障碍可使体静脉回流受阻，产生水肿。'},
-  la:{name:'左心房',abbr:'LA · 接收肺静脉血',color:RED,pos:[.61,-.58,-.62],desc:'接收来自肺的富氧血，经二尖瓣流入左心室；位于心脏后上方。',hook:'二尖瓣狭窄时左房压力升高，可能出现肺淤血。'},
-  lv:{name:'左心室',abbr:'LV · 泵向体循环',color:RED,pos:[.91,.73,-.19],desc:'经主动脉瓣将富氧血泵入主动脉。通常肌壁较右室厚，并参与构成心尖。',hook:'左室收缩或舒张障碍均可能导致心衰。'},
-  tv:{name:'三尖瓣',abbr:'TV · RA→RV',color:GOLD,pos:[-.88,.17,.20],desc:'连接右心房和右心室，舒张时允许充盈，收缩时防止回流。',hook:'三尖瓣反流可使收缩期血液回流至右房。'},
-  pv:{name:'肺动脉瓣',abbr:'PV · RV→PA',color:GOLD,pos:[-.32,-.55,.73],desc:'右室流出道的半月瓣，射血时开放，防止肺动脉血在舒张时倒流。',hook:'狭窄时右室射血受阻。'},
-  mv:{name:'二尖瓣',abbr:'MV · LA→LV',color:GOLD,pos:[.69,.08,-.45],desc:'连接左房和左室，舒张时开放，收缩时关闭。',hook:'狭窄多造成左室充盈受限，反流则造成左房容量负荷。'},
-  av:{name:'主动脉瓣',abbr:'AV · LV→Ao',color:GOLD,pos:[.26,-.48,-.05],desc:'位于左室流出道；收缩期开放使血液进入主动脉，舒张时关闭。',hook:'狭窄使左室后负荷增加；反流使舒张期血液倒流。'},
-  svc:{name:'上、下腔静脉',abbr:'SVC / IVC',color:BLUE,pos:[-1.31,-1.28,.03],desc:'收集体循环低氧血并回到右心房。',hook:'静脉血仍含氧，只是相对低于体动脉。'},
-  pa:{name:'肺动脉',abbr:'PA · 低氧血',color:BLUE,pos:[-.44,-1.38,.69],desc:'从右室流出，分出左、右肺动脉通向肺。正常情况下动脉内是相对低氧血。',hook:'肺动脉高压增加右心室射血负荷。'},
-  pvein:{name:'肺静脉',abbr:'PV · 富氧血',color:RED,pos:[1.32,-.60,-.78],desc:'将肺内气体交换后的富氧血送回左房，通常四支。',hook:'肺静脉属于静脉，但正常情况下含富氧血。'},
-  ao:{name:'主动脉',abbr:'Ao · 富氧血',color:RED,pos:[.59,-1.60,-.22],desc:'由左室发出，经过升主动脉、主动脉弓、降主动脉供应全身。',hook:'冠状动脉从主动脉根部发出。'},
-  cor:{name:'冠状动脉',abbr:'LCA / RCA',color:'#ffb28c',pos:[.42,.42,1.18],desc:'左、右冠状动脉从主动脉根部发出，向心肌供血；多数静脉血经冠状窦回右房。示意仅画代表性近端及前方分支。',hook:'冠状动脉粥样硬化使供氧受限；急性堵塞可能导致心梗。'}
+  ra:{name:'右心房',abbr:'RA · 回收体静脉血',color:BLUE,pos:[-.99,-.46,.06],desc:'接收上、下腔静脉及冠状窦回流，经三尖瓣流入右心室。',hook:'右心房压力升高可伴颈静脉充盈。'},
+  rv:{name:'右心室',abbr:'RV · 泵向肺循环',color:BLUE,pos:[-.39,.61,.52],desc:'接受右房来血，经肺动脉瓣射入肺动脉干。位于心脏前方，构成大部分胸肋面。',hook:'右心功能障碍可使体静脉回流受阻，产生水肿。'},
+  la:{name:'左心房',abbr:'LA · 接收肺静脉血',color:RED,pos:[.59,-.52,-.62],desc:'接收来自肺的富氧血，经二尖瓣流入左心室；位于心脏后上方。',hook:'二尖瓣狭窄时左房压力升高，可能出现肺淤血。'},
+  lv:{name:'左心室',abbr:'LV · 泵向体循环',color:RED,pos:[.70,.88,-.13],desc:'经主动脉瓣将富氧血泵入主动脉。通常肌壁较右室厚，并参与构成心尖。',hook:'左室收缩或舒张障碍均可能导致心衰。'},
+  tv:{name:'三尖瓣',abbr:'TV · RA→RV',color:GOLD,pos:[-.77,.02,.27],desc:'连接右心房和右心室，舒张时允许充盈，收缩时防止回流。',hook:'三尖瓣反流可使收缩期血液回流至右房。'},
+  pv:{name:'肺动脉瓣',abbr:'PV · RV→PA',color:GOLD,pos:[-.24,-.60,.66],desc:'右室流出道的半月瓣，射血时开放，防止肺动脉血在舒张时倒流。',hook:'狭窄时右室射血受阻。'},
+  mv:{name:'二尖瓣',abbr:'MV · LA→LV',color:GOLD,pos:[.72,-.04,-.43],desc:'连接左房和左室，舒张时开放，收缩时关闭。',hook:'狭窄多造成左室充盈受限，反流则造成左房容量负荷。'},
+  av:{name:'主动脉瓣',abbr:'AV · LV→Ao',color:GOLD,pos:[.20,-.57,-.29],desc:'位于左室流出道；收缩期开放使血液进入主动脉，舒张时关闭。',hook:'狭窄使左室后负荷增加；反流使舒张期血液倒流。'},
+  svc:{name:'上、下腔静脉',abbr:'SVC / IVC',color:BLUE,pos:[-1.15,-1.24,.02],desc:'收集体循环低氧血并回到右心房。',hook:'静脉血仍含氧，只是相对低于体动脉。'},
+  pa:{name:'肺动脉',abbr:'PA · 低氧血',color:BLUE,pos:[-.34,-1.36,.61],desc:'从右室流出，分出左、右肺动脉通向肺。正常情况下动脉内是相对低氧血。',hook:'肺动脉高压增加右心室射血负荷。'},
+  pvein:{name:'肺静脉',abbr:'PV · 富氧血',color:RED,pos:[1.42,-.56,-.85],desc:'将肺内气体交换后的富氧血送回左房，通常四支。',hook:'肺静脉属于静脉，但正常情况下含富氧血。'},
+  ao:{name:'主动脉',abbr:'Ao · 富氧血',color:RED,pos:[.35,-1.38,-.38],desc:'由左室发出，经过升主动脉、主动脉弓、降主动脉供应全身。',hook:'冠状动脉从主动脉根部发出。'},
+  lvot:{name:'左室流出道',abbr:'LVOT · LV→AV',color:RED,pos:[.45,.05,-.16],desc:'左心室腔的上前内侧流出通道，向上延续至主动脉瓣与主动脉根部。主动脉不是悬空的血管；它经瓣环与左室连续。',hook:'主动脉瓣狭窄及某些肥厚型心肌病可限制左室射血。'},
+  rvot:{name:'右室流出道',abbr:'RVOT · RV→PV',color:BLUE,pos:[-.36,-.17,.53],desc:'右室前上方的漏斗部，向上接肺动脉瓣及肺动脉干；其位置在主动脉根部之前。',hook:'右室流出道梗阻可使右室压力负荷增加。'},
+  sept:{name:'室间隔',abbr:'IVS · 左右室分隔',color:'#c88a83',pos:[.09,.70,.17],desc:'分隔左、右心室的肌性结构，上部邻近房室瓣及流出道。',hook:'室间隔缺损可导致两室间分流；本模型未模拟病理缺损。'},
+  cor:{name:'冠状动脉',abbr:'LCA / RCA',color:'#ffb28c',pos:[.35,.42,.93],desc:'左、右冠状动脉从主动脉根部发出，向心肌供血；多数静脉血经冠状窦回右房。示意仅画代表性近端及前方分支。',hook:'冠状动脉粥样硬化使供氧受限；急性堵塞可能导致心梗。'}
  };
  const flow=[
  ['svc','上、下腔静脉','low','体循环低氧血回流至腔静脉，汇入右心房。'],
@@ -791,66 +794,183 @@ table.tt td strong{color:var(--ink)}
  ['ao','主动脉','high','主动脉分支将富氧血送往各器官。'],
  ['body','全身毛细血管','exchange','组织利用氧和底物后，血液相对低氧，经体静脉流回。循环闭合。']
  ];
- let selected='lv',step=0,labels=true,playing=null,yaw=0,pitch=0;
+ let selected='lv',step=0,labels=true,playing=null,yaw=0,pitch=0,mode='cut',trace=null;
  const choices=$('#ht-choices');
  for(const [id,p] of Object.entries(parts)){
-  const b=document.createElement('button');b.type='button';b.className='ht-part';b.dataset.part=id;b.style.setProperty('--part-color',p.color);b.innerHTML='<strong>'+p.name+'</strong><small>'+p.abbr+'</small>';b.addEventListener('click',()=>select(id,true));choices.appendChild(b);
+  const b=document.createElement('button');b.type='button';b.className='ht-part';b.dataset.part=id;b.style.setProperty('--part-color',p.color);b.innerHTML='<strong>'+p.name+'</strong><small>'+p.abbr+'</small>';b.addEventListener('click',()=>{trace=null;if(id==='cor')setMode('outer',false);if(['lvot','rvot','av','pv','mv','tv','sept'].includes(id))setMode('cut',false);select(id,true)});choices.appendChild(b);
  }
  const flowbox=$('#ht-flow');
  flow.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='ht-'+f[2];b.innerHTML='<span class="ht-count">'+(i+1)+'</span>'+f[1];b.addEventListener('click',()=>setStep(i));flowbox.appendChild(b);});
  function select(id,doRender=true){if(!parts[id])return;selected=id;choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===id)));const p=parts[id];$('#ht-detail').innerHTML='<strong>'+p.name+'</strong><p>'+p.desc+'</p><p class="ht-hook">临床联系：'+p.hook+'</p>';if(doRender)draw();}
- function setStep(i){step=(i+flow.length)%flow.length;[...flowbox.children].forEach((b,j)=>{b.classList.toggle('ht-current',j===step);if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('#ht-stepcount').textContent=(step+1)+' / '+flow.length;$('#ht-flow-info').innerHTML='<strong>'+flow[step][1]+'</strong> · '+flow[step][3];if(parts[flow[step][0]])select(flow[step][0],false);else selected='';draw();}
+ function setStep(i){trace=null;step=(i+flow.length)%flow.length;[...flowbox.children].forEach((b,j)=>{b.classList.toggle('ht-current',j===step);if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('#ht-stepcount').textContent=(step+1)+' / '+flow.length;$('#ht-flow-info').innerHTML='<strong>'+flow[step][1]+'</strong> · '+flow[step][3];if(parts[flow[step][0]])select(flow[step][0],false);else selected='';draw();}
  function stop(){if(playing!==null)clearInterval(playing);playing=null;$('#ht-play').setAttribute('aria-pressed','false');$('#ht-play').textContent='播放循环';}
  $('#ht-prev').addEventListener('click',()=>{stop();setStep(step-1)});$('#ht-next').addEventListener('click',()=>{stop();setStep(step+1)});$('#ht-flow-reset').addEventListener('click',()=>{stop();setStep(0)});
  $('#ht-play').addEventListener('click',()=>{if(playing!==null){stop();return}$('#ht-play').textContent='暂停';$('#ht-play').setAttribute('aria-pressed','true');playing=setInterval(()=>setStep(step+1),1200)});
  const c=$('#ht-canvas'),ctx=c.getContext('2d');
- const faces=[],partAnchors={};
- const add=(a,b,d,e,id,color)=>faces.push({v:[a,b,d,e],id,color});
- const addTri=(a,b,d,id,color)=>faces.push({v:[a,b,d],id,color});
- function ellipsoid(id,center,radii,color,tilt=0){
-  let arr=[];const N=20,M=14,co=Math.cos(tilt),si=Math.sin(tilt);
-  for(let j=0;j<=M;j++){
-    let row=[];let pp=Math.PI*j/M;
-    for(let i=0;i<=N;i++){let th=2*Math.PI*i/N;let x=radii[0]*Math.sin(pp)*Math.cos(th), y=radii[1]*Math.cos(pp), z=radii[2]*Math.sin(pp)*Math.sin(th);
-      row.push([center[0]+co*x-si*y,center[1]+si*x+co*y,center[2]+z]);}
-    arr.push(row);
-   }
-  for(let j=0;j<M;j++)for(let i=0;i<N;i++)add(arr[j][i],arr[j+1][i],arr[j+1][i+1],arr[j][i+1],id,color);
- }
- const norm=v=>{let m=Math.hypot(...v)||1;return v.map(a=>a/m)};
+ const faces=[];
+ const addFace=(v,id,color,view='both',material='solid')=>faces.push({v,id,color,view,material});
+ const norm=v=>{const m=Math.hypot(...v)||1;return v.map(a=>a/m)};
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  const sub=(a,b)=>a.map((v,i)=>v-b[i]);
- function tube(id,path,r,color){
-  let rings=[];for(let j=0;j<path.length;j++){
-   const q=path[j],tangent=norm(sub(path[Math.min(path.length-1,j+1)],path[Math.max(0,j-1)]));
-   const ax=Math.abs(tangent[0])>.85?[0,1,0]:[1,0,0],u=norm(cross(tangent,ax)),v=norm(cross(tangent,u)),ring=[];
-   for(let a=0;a<=12;a++){const f=2*Math.PI*a/12;ring.push(q.map((d,k)=>d+r*(u[k]*Math.cos(f)+v[k]*Math.sin(f))));}
-   rings.push(ring);
-  }
-  for(let j=0;j<rings.length-1;j++)for(let k=0;k<12;k++)add(rings[j][k],rings[j+1][k],rings[j+1][k+1],rings[j][k+1],id,color);
-  [0,rings.length-1].forEach(j=>{for(let k=0;k<12;k++)addTri(path[j],rings[j][k],rings[j][k+1],id,color)});
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ const cat=(p0,p1,p2,p3,t)=>p1.map((v,k)=>.5*((2*v)+(-p0[k]+p2[k])*t+(2*p0[k]-5*v+4*p2[k]-p3[k])*t*t+(-p0[k]+3*v-3*p2[k]+p3[k])*t*t*t));
+ function sample(nodes,n=4){
+   let r=[];for(let i=0;i<nodes.length-1;i++)for(let j=0;j<n;j++)r.push(cat(nodes[Math.max(0,i-1)],nodes[i],nodes[i+1],nodes[Math.min(nodes.length-1,i+2)],j/n));
+   r.push(nodes[nodes.length-1]);return r;
  }
- function valve(id,pos,r,tilt=0){let ring=[];for(let i=0;i<=18;i++){let a=2*Math.PI*i/18;ring.push([pos[0]+r*Math.cos(a),pos[1]+Math.sin(a)*r*.33+tilt*r*Math.cos(a),pos[2]+r*Math.sin(a)])}tube(id,ring,.055,GOLD);}
- // A deliberately spaced schematic: RA anatomical right, LA posterior, RV anterior, LV apex leftward.
- ellipsoid('ra',parts.ra.pos,[.70,.63,.52],BLUE,-.11);
- ellipsoid('rv',parts.rv.pos,[.87,.87,.63],BLUE,-.36);
- ellipsoid('la',parts.la.pos,[.72,.56,.52],RED,.08);
- ellipsoid('lv',parts.lv.pos,[.76,1.02,.65],RED,-.19);
- valve('tv',parts.tv.pos,.43,-.13);valve('pv',parts.pv.pos,.30,.05);valve('mv',parts.mv.pos,.39,.04);valve('av',parts.av.pos,.29,-.12);
- tube('svc',[[-1.18,-.39,.02],[-1.30,-.74,.02],[-1.39,-1.22,.02],[-1.4,-2.02,.02]],.24,BLUE);
- tube('svc',[[-1.15,-.05,-.09],[-1.45,.37,-.40],[-1.55,.90,-.50]],.23,BLUE);
- tube('pa',[[-.28,-.15,.70],[-.32,-.62,.75],[-.44,-1.12,.78],[-.55,-1.45,.62]],.25,BLUE);
- tube('pa',[[-.55,-1.45,.62],[-.94,-1.51,.40],[-1.44,-1.36,.01],[-1.98,-1.26,-.13]],.20,BLUE);
- tube('pa',[[-.55,-1.45,.62],[.05,-1.52,.51],[.62,-1.38,.16],[1.63,-1.24,-.17]],.20,BLUE);
- tube('ao',[[.38,-.08,-.12],[.27,-.56,-.13],[.30,-1.07,-.14],[.51,-1.58,-.39],[.83,-1.80,-.58],[1.17,-1.70,-.81],[1.38,-1.30,-1.0],[1.40,-.67,-1.0]],.26,RED);
- tube('ao',[[.54,-1.65,-.40],[.47,-2.04,-.43],[.34,-2.27,-.42]],.10,RED);
- tube('ao',[[.83,-1.81,-.56],[.88,-2.15,-.54]],.09,RED);
- tube('ao',[[1.1,-1.73,-.76],[1.30,-2.04,-.79]],.09,RED);
- [[-1.65,-.57,-.98],[-1.62,-.10,-1.02],[1.83,-.60,-.94],[1.82,-.15,-.91]].forEach((q,i)=>tube('pvein',[[.57,-.52,-.8],[(q[0]+.57)*.5,(q[1]-.52)*.5,-1.04],q],.13,RED));
- const COR='#ffb38d';
- tube('cor',[[.29,-.50,-.09],[.24,-.37,.41],[.34,-.05,.91],[.45,.38,1.12],[.55,.90,1.00],[.66,1.43,.65]],.055,COR);
- tube('cor',[[.34,-.05,.91],[.02,.15,1.07],[-.47,.33,1.04],[-1.07,.15,.62]],.051,COR);
- tube('cor',[[.36,-.21,.58],[.95,-.13,.61],[1.34,.02,.48]],.047,COR);
+ const MYO='#a84b55',MYO2='#c26a64',RIM='#e1a18c',SEP='#c87871',COR='#f3ba83';
+ // Chambers use variable cross-sectional lofts, rather than independent spheres.
+ // A cutaway removes the anterior half of the outer wall and shows an inner lumen
+ // and myocardial thickness. Coordinates: +x patient left, +z anterior.
+ function chamber(id,profile,color,thick,wall=MYO){
+   const rows=sample(profile,3),N=40,outer=[],inner=[];
+   for(const [x,y,z,rx,rz] of rows){
+     let o=[],h=[];
+     for(let k=0;k<=N;k++){
+       const a=k*2*Math.PI/N,ca=Math.cos(a),sa=Math.sin(a),shape=1+.045*Math.cos(3*a)+.03*Math.sin(2*a);
+       o.push([x+Math.max(.045,rx)*ca*shape,y,z+Math.max(.045,rz)*sa*shape]);
+       h.push([x+Math.max(.025,rx-thick)*ca*shape,y,z+Math.max(.024,rz-thick*.88)*sa*shape]);
+     }outer.push(o);inner.push(h)
+   }
+   const q=(r,j,k)=>[r[j][k],r[j+1][k],r[j+1][k+1],r[j][k+1]];
+   for(let j=0;j<rows.length-1;j++)for(let k=0;k<N;k++){
+     if(id!=='lv'&&id!=='rv')addFace(q(outer,j,k),id,wall,'outer');
+     if(k>=N/2){
+       addFace(q(outer,j,k),id,wall,'cut');
+       addFace(q(inner,j,k).reverse(),id,color,'cut','lumen');
+     }
+   }
+   for(let j=0;j<rows.length-1;j++)for(const k of [0,N/2])
+     addFace([outer[j][k],inner[j][k],inner[j+1][k],outer[j+1][k]],id,RIM,'cut','rim');
+   for(const j of [0,rows.length-1])for(let k=0;k<N;k++){
+     // End rims bound the cut; the anterior portion is removed.
+     if(k>=N/2)addFace([outer[j][k],outer[j][k+1],inner[j][k+1],inner[j][k]],id,RIM,'cut','rim');
+     const ctr=rows[j].slice(0,3);if(id!=='lv'&&id!=='rv')addFace([ctr,outer[j][k],outer[j][k+1]],id,wall,'outer');
+   }
+ }
+ // Left ventricular cone has thick myocardium and forms the apex. RV is a
+ // shallower crescent wrapping over the front of the LV, ending above the apex.
+ chamber('lv',[[.52,-.13,-.16,.24,.25],[.65,.03,-.16,.66,.47],[.7,.42,-.12,.77,.65],[.72,.89,-.11,.72,.62],[.77,1.25,-.08,.53,.46],[.87,1.62,-.05,.24,.21],[.87,1.76,-.04,.035,.035]],RED,.18,'#ae5156');
+ chamber('rv',[[-.43,-.12,.46,.22,.23],[-.40,.06,.48,.56,.33],[-.36,.40,.51,.74,.40],[-.27,.79,.54,.68,.36],[-.12,1.10,.43,.47,.27],[.10,1.40,.22,.22,.14],[.26,1.54,.14,.034,.035]],BLUE,.075,'#a34a54');
+ chamber('ra',[[-.99,-1.04,.06,.06,.05],[-.99,-.88,.06,.42,.33],[-1.02,-.51,.08,.56,.50],[-.98,-.17,.10,.48,.39],[-.91,.13,.14,.30,.29],[-.77,.22,.20,.09,.08]],BLUE,.07,'#ab5862');
+ chamber('la',[[.54,-1.03,-.68,.06,.07],[.61,-.84,-.65,.39,.37],[.62,-.52,-.61,.59,.45],[.68,-.21,-.51,.51,.43],[.72,.03,-.43,.27,.22]],RED,.07,'#bc6866');
+ // A continuous ventricular epicardium, shared by both ventricular regions.
+ // Unlike the cutaway, the outside is one smooth envelope rather than two balls.
+ const shell=[[-.05,-.05,.03,.92,.50],[.02,.17,.12,1.10,.67],[.10,.55,.13,1.13,.75],[.23,.95,.08,.98,.66],[.52,1.30,.02,.73,.47],[.80,1.61,-.02,.30,.25],[.87,1.76,-.03,.025,.025]];
+ const shellRows=sample(shell,4),shellRings=[],SN=56;
+ for(const [x,y,z,rx,rz] of shellRows){
+   const r=[];for(let k=0;k<=SN;k++){const a=2*Math.PI*k/SN;let ca=Math.cos(a),sa=Math.sin(a);let factor=1+.035*Math.cos(a*3)+.025*Math.sin(a*2);r.push([x+rx*ca*factor,y,z+rz*sa*factor]);}
+   shellRings.push(r)
+ }
+ for(let j=0;j<shellRows.length-1;j++)for(let k=0;k<SN;k++){
+   const v=[shellRings[j][k],shellRings[j+1][k],shellRings[j+1][k+1],shellRings[j][k+1]];
+   const x=v.reduce((a,b)=>a+b[0],0)/4;const y=v.reduce((a,b)=>a+b[1],0)/4;const z=v.reduce((a,b)=>a+b[2],0)/4;
+   const id=x<.12+.36*y&&z>-.35?'rv':'lv';
+   addFace(v,id,id==='rv'?'#9b454e':'#ae5057','outer');
+ }
+ // Close only the outer envelope's basal visual surface; the cutaway retains
+ // open lumens and displays the flow pathways.
+ for(let k=0;k<SN;k++)addFace([[.02,-.04,.03],shellRings[0][k],shellRings[0][k+1]],'lv',MYO,'outer');
+ // Approximate anterior epicardial surface used to place coronary branches on
+ // the myocardium, rather than floating in space.
+ function surface(x,y,bias=.065){
+   let j=shellRows.findIndex(r=>r[1]>=y);if(j<0)j=shellRows.length-1;else if(j===0)j=1;
+   const a=shellRows[j-1],b=shellRows[j],t=Math.max(0,Math.min(1,(y-a[1])/(b[1]-a[1]||1))),[cx,_,z,rx,rz]=mix(a,b,t);
+   return [x,y,z+rz*Math.sqrt(Math.max(.03,1-((x-cx)/rx)**2))+bias];
+ }
+ // Visible muscular septum (schematic, continuous towards the apex).
+ const sept=[[-.05,.05,.18],[.04,.36,.20],[.10,.76,.16],[.28,1.12,.12],[.48,1.51,.04]];
+ for(let i=0;i<sept.length-1;i++){
+   const a=sept[i],b=sept[i+1],w=.10;
+   addFace([[a[0]-w,a[1],a[2]-.14],[a[0]+w,a[1],a[2]+.12],[b[0]+w,b[1],b[2]+.12],[b[0]-w,b[1],b[2]-.14]],'sept',SEP,'cut','rim');
+ }
+ // Smooth hollow vessel shells. A stable frame follows each centerline to
+ // prevent rings from flipping at curves. The pipe end is a wall annulus,
+ // never a solid disk that would falsely block the lumen.
+ function tube(id,nodes,rad,color,view='both',wall=.035,open=true,half=false){
+   const path=sample(nodes,4),N=24,os=[],ins=[];let prev=null;
+   for(let j=0;j<path.length;j++){
+     const node=path[j],q=node.slice(0,3),r=Math.max(.012,node[3]||rad),a=path[Math.max(0,j-1)].slice(0,3),b=path[Math.min(path.length-1,j+1)].slice(0,3),t=norm(sub(b,a));
+     let u=prev?norm(prev.map((v,i)=>v-t[i]*prev.reduce((sum,z,k)=>sum+z*t[k],0))):norm(cross(t,Math.abs(t[2])>.88?[0,1,0]:[0,0,1]));
+     if(Math.hypot(...u)<.5)u=norm(cross(t,[0,1,0]));prev=u;let v=norm(cross(t,u)),o=[],h=[];
+     for(let k=0;k<=N;k++){const f=k*2*Math.PI/N,off=u.map((z,i)=>z*Math.cos(f)+v[i]*Math.sin(f));o.push(q.map((z,i)=>z+r*off[i]));h.push(q.map((z,i)=>z+Math.max(.007,r-wall)*off[i]));}os.push(o);ins.push(h);
+   }
+   for(let j=0;j<path.length-1;j++)for(let k=0;k<N;k++){
+     if(half&&(os[j][k][2]+os[j][k+1][2])/2>path[j][2])continue;
+     addFace([os[j][k],os[j+1][k],os[j+1][k+1],os[j][k+1]],id,color,view);
+     if(open)addFace([ins[j][k],ins[j][k+1],ins[j+1][k+1],ins[j+1][k]],id,color,view,'lumen');
+   }
+   for(const j of [0,path.length-1])for(let k=0;k<N;k++){
+     if(half&&(j===0||(os[j][k][2]+os[j][k+1][2])/2>path[j][2]))continue;
+     if(open)addFace([os[j][k],os[j][k+1],ins[j][k+1],ins[j][k]],id,RIM,view,'rim');
+     else addFace([path[j].slice(0,3),os[j][k],os[j][k+1]],id,color,view);
+   }
+ }
+ // Exact shared valve centers: aortic root starts at AV, pulmonary trunk at PV.
+ const AV=parts.av.pos,PV=parts.pv.pos,TV=parts.tv.pos,MV=parts.mv.pos;
+ const lvPath=[[.70,.77,-.12],[.64,.41,-.13],[.49,.09,-.16],[.31,-.23,-.24],AV];
+ const rvPath=[[-.39,.76,.52],[-.43,.40,.51],[-.41,.02,.57],[-.32,-.29,.63],PV];
+ const aoPath=[AV,[.18,-.85,-.33],[.20,-1.17,-.36],[.35,-1.52,-.39],[.66,-1.77,-.53],[.97,-1.80,-.72],[1.20,-1.62,-.89],[1.36,-1.22,-1.04],[1.38,-.59,-1.12]];
+ const paPath=[PV,[-.28,-.85,.71],[-.34,-1.17,.68],[-.38,-1.39,.60]];
+ function rated(path,radii){return path.map((v,i)=>[...v,radii[i]||radii[radii.length-1]])}
+ tube('lvot',rated(lvPath.slice(1),[.40,.32,.25,.22]),.22,RED,'cut',.052,true,true);
+ tube('rvot',rated(rvPath.slice(1),[.37,.31,.25,.22]),.22,BLUE,'cut',.04,true,true);
+ // Both muscular outflow funnels are present in the exterior as well. They
+ // start within the ventricular envelope and meet precisely at their valves.
+ tube('lvot',rated(lvPath.slice(1),[.39,.34,.275,.22]),.22,MYO,'outer',.05);
+ tube('rvot',rated(rvPath.slice(1),[.39,.34,.275,.22]),.22,MYO,'outer',.04);
+ tube('ao',rated(aoPath,[.22,.275,.26,.26,.25,.25,.24,.23,.23]),.26,RED,'both',.047);
+ tube('pa',rated(paPath,[.22,.26,.26,.25]),.25,BLUE,'both',.037);
+ const fork=paPath[paPath.length-1];
+ tube('pa',rated([fork,[-.86,-1.47,.41],[-1.40,-1.40,.10],[-1.94,-1.29,-.18]],[.22,.21,.17,.16]),.19,BLUE);
+ tube('pa',rated([fork,[.03,-1.49,.44],[.72,-1.39,.02],[1.77,-1.23,-.25]],[.22,.20,.18,.15]),.20,BLUE);
+ for(const [base,tip] of [[[.36,-1.52,-.39],[.20,-2.17,-.43]],[[.66,-1.77,-.53],[.61,-2.30,-.56]],[[.98,-1.78,-.72],[1.11,-2.17,-.78]]])tube('ao',[base,mix(base,tip,.5),tip],.105,RED);
+ // Venae cavae penetrate the right atrium; pulmonary veins penetrate the posterior LA.
+ tube('svc',rated([[-1.06,-.57,.07],[-1.11,-.85,.05],[-1.15,-1.22,.02],[-1.15,-2.03,.02]],[.23,.24,.24,.21]),.23,BLUE);
+ tube('svc',rated([[-1.00,-.10,.10],[-1.15,.24,-.03],[-1.32,.57,-.26],[-1.43,.95,-.43]],[.21,.22,.22,.21]),.22,BLUE);
+ const veinPaths=[
+ [[.39,-.65,-.85],[-.27,-.75,-.96],[-1.55,-.78,-.96]],
+ [[.35,-.37,-.85],[-.36,-.33,-1.01],[-1.59,-.32,-.98]],
+ [[.83,-.65,-.81],[1.24,-.70,-.94],[1.81,-.77,-.93]],
+ [[.86,-.36,-.79],[1.28,-.34,-.94],[1.79,-.31,-.91]]];
+ veinPaths.forEach(p=>tube('pvein',p,.135,RED));
+ // Atrioventricular openings connect the corresponding chamber lumens.
+ tube('tv',rated([[-.95,-.34,.14],TV,[-.53,.32,.44]],[.29,.30,.25]),.26,BLUE,'cut',.032);
+ tube('mv',rated([[.70,-.34,-.52],MV,[.71,.34,-.28]],[.28,.30,.25]),.26,RED,'cut',.045);
+ tube('ra',rated([[-.95,-.29,.12],TV,[-.52,.30,.36]],[.38,.35,.30]),.30,MYO,'outer',.04);
+ tube('la',rated([[.70,-.33,-.52],MV,[.71,.28,-.28]],[.36,.33,.32]),.30,MYO2,'outer',.04);
+ function valve(id,pos,r,axis,count){
+   const t=norm(axis),u=norm(cross(t,Math.abs(t[2])>.8?[0,1,0]:[0,0,1])),v=norm(cross(t,u));
+   const at=(a,rr,depth)=>pos.map((z,i)=>z+rr*(u[i]*Math.cos(a)+v[i]*Math.sin(a))+depth*t[i]);
+   const ring=[];for(let i=0;i<=30;i++)ring.push(at(i*2*Math.PI/30,r,0));
+   tube(id,ring,.034,GOLD,'cut',.005,false);
+   for(let n=0;n<count;n++){
+     const mid=(n+.5)*2*Math.PI/count,span=Math.PI/count*.92;
+     const inner=at(mid,r*.68,.12);
+     for(let j=0;j<10;j++){const a=mid-span+2*span*j/10,b=mid-span+2*span*(j+1)/10;
+       addFace([at(a,r,0),at(b,r,0),inner],id,'#f7dca9','cut','rim');}
+   }
+ }
+ valve('tv',TV,.30,[.37,.75,.4],3);valve('mv',MV,.30,[0,.9,.4],2);
+ valve('av',AV,.22,sub(aoPath[1],AV),3);valve('pv',PV,.22,sub(paPath[1],PV),3);
+ // Coronary arteries arise at the aortic root, above the aortic valve.
+ const lad=[surface(.21,.04),surface(.26,.43),surface(.43,.91),surface(.65,1.38),surface(.83,1.61)];
+ tube('cor',rated([[.35,-.76,-.23],[.43,-.58,.10],[.30,-.28,.50],...lad],[.045,.045,.044,.043,.039,.032,.024,.015]),.045,COR,'outer',.008,false);
+ tube('cor',rated([surface(.26,.43),surface(-.03,.53),surface(-.37,.74),surface(-.66,.99)],[.031,.025,.020,.012]),.028,COR,'outer',.008,false);
+ tube('cor',[[.43,-.58,.10],[.76,-.45,.12],[1.03,-.18,.26],surface(1.11,.17),surface(1.15,.42)],.037,COR,'outer',.008,false);
+ tube('cor',[[.00,-.75,-.27],[-.18,-.55,.10],[-.54,-.23,.53],[-.91,-.06,.52],[-1.19,.07,.24],[-1.25,.25,-.11]],.043,COR,'outer',.008,false);
+ tube('cor',rated([[-.91,-.06,.52],surface(-.87,.29),surface(-.70,.71),surface(-.45,1.03)],[.03,.025,.019,.012]),.026,COR,'outer',.007,false);
+ // Connectivity assertions guard against future visual regressions. The two
+ // outflow centerlines and arterial shells use the very same valve center.
+ for(const [path,artery,center] of [[lvPath,aoPath,AV],[rvPath,paPath,PV]]){
+   if(path[path.length-1]!==center||artery[0]!==center)throw Error('Broken ventricular outflow connection');
+ }
+ if(faces.some(f=>f.v.some(p=>p.some(x=>!Number.isFinite(x)))))throw Error('Invalid cardiac surface geometry');
+ function setMode(m,render=true){mode=m;$('#ht-cut').setAttribute('aria-pressed',String(mode==='cut'));$('#ht-outer').setAttribute('aria-pressed',String(mode==='outer'));if(render)draw()}
+ $('#ht-cut').addEventListener('click',()=>{trace=null;setMode('cut')});
+ $('#ht-outer').addEventListener('click',()=>{trace=null;setMode('outer',false);if(['av','pv','mv','tv','lvot','rvot','sept'].includes(selected))select('lv');else draw()});
+ $('#ht-focus-aorta').addEventListener('click',()=>{trace='left';yaw=-14;pitch=0;setMode('cut',false);updateCamera();select('lvot')});
+ $('#ht-focus-pulm').addEventListener('click',()=>{trace='right';yaw=12;pitch=0;setMode('cut',false);updateCamera();select('rvot')});
  const hcolors={};
  function shade(hex,light){const n=parseInt(hex.slice(1),16);let out=[];for(const shift of [16,8,0])out.push(Math.round(Math.max(0,Math.min(255,((n>>shift)&255)*light))));return 'rgb('+out.join(',')+')'}
  let CW=470,CH=400,scale=90;
@@ -860,17 +980,24 @@ table.tt td strong{color:var(--ink)}
   if(!ctx)return; const rect=c.getBoundingClientRect();if(rect.width<10||rect.height<10)return;
   CW=rect.width;CH=rect.height;const dpr=Math.min(2,window.devicePixelRatio||1),ww=Math.round(CW*dpr),hh=Math.round(CH*dpr);
   if(c.width!==ww||c.height!==hh){c.width=ww;c.height=hh}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,CW,CH);scale=Math.min(CW/4.95,CH/4.55);
-  const viewed=faces.map(f=>{const ps=f.v.map(project);return {f,ps,z:ps.reduce((a,p)=>a+p[2],0)/ps.length}});
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,CW,CH);scale=Math.min(CW/4.85,CH/4.65);
+  const viewed=faces.filter(f=>f.view==='both'||f.view===mode).map(f=>{const ps=f.v.map(project);return {f,ps,z:ps.reduce((a,p)=>a+p[2],0)/ps.length}});
   viewed.sort((a,b)=>a.z-b.z);hit=[];
   for(const {f,ps} of viewed){
    let a=ps[0],b=ps[1],d=ps[2],v1=[(b[0]-a[0])/scale,(b[1]-a[1])/scale,b[2]-a[2]],v2=[(d[0]-a[0])/scale,(d[1]-a[1])/scale,d[2]-a[2]],n=norm(cross(v1,v2));
-   let light=.62+.36*Math.abs(n[2])+.16*Math.abs(n[1]);const isSel=f.id===selected;
-   ctx.beginPath();ctx.moveTo(a[0],a[1]);for(let k=1;k<ps.length;k++)ctx.lineTo(ps[k][0],ps[k][1]);ctx.closePath();ctx.fillStyle=shade(isSel?GOLD:f.color,light);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.8;ctx.stroke();
+   let light=.60+.38*Math.abs(n[2])+.12*Math.abs(n[1]);if(f.material==='lumen')light*=.78;const isSel=f.id===selected;
+   ctx.beginPath();ctx.moveTo(a[0],a[1]);for(let k=1;k<ps.length;k++)ctx.lineTo(ps[k][0],ps[k][1]);ctx.closePath();ctx.fillStyle=shade(f.color,isSel?Math.min(1.18,light*1.24):light);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();
    hit.push({id:f.id,ps});
   }
+  if(trace&&mode==='cut'){
+   const path=trace==='left'?[...lvPath,...aoPath.slice(1)]:[...rvPath,...paPath.slice(1)];
+   const smooth=sample(path,6).map(project);
+   ctx.beginPath();smooth.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.lineWidth=6;ctx.strokeStyle='#152331';ctx.stroke();
+   ctx.lineWidth=3;ctx.strokeStyle=GOLD;ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([]);
+   const valveCenter=project(trace==='left'?AV:PV);ctx.beginPath();ctx.arc(valveCenter[0],valveCenter[1],5,0,2*Math.PI);ctx.fillStyle=GOLD;ctx.fill();ctx.strokeStyle='#fff1c6';ctx.lineWidth=1.5;ctx.stroke();
+  }
   if(labels){
-   const base=['ra','rv','la','lv','ao','pa'];const keys=[...new Set([...base,...(selected?[selected]:[])])];
+   const base=mode==='outer'?['ra','rv','lv','ao','pa','cor']:trace==='left'?['lv','lvot','av','ao','mv']:trace==='right'?['ra','rv','rvot','pv','pa']:['ra','rv','la','lv','ao','pa'];const keys=[...new Set([...base,...(selected?[selected]:[])])];
    const labs=keys.map(k=>({k,p:project(parts[k].pos)})).sort((a,b)=>a.p[1]-b.p[1]);
    const slots=[[],[]];labs.forEach(q=>slots[q.p[0]<CW*.5?0:1].push(q));
    slots.forEach((ls,side)=>{let y=43;ls.forEach((o,i)=>{let target=Math.max(y,Math.min(CH-36-(ls.length-i-1)*27,o.p[1]));y=target+28;const rx=side?CW-8:8,label=parts[o.k].name;
@@ -890,7 +1017,7 @@ table.tt td strong{color:var(--ink)}
  c.addEventListener('pointermove',e=>{if(!drag)return;if(e.pointerType!=='mouse'&&Math.abs(e.clientY-drag.startY)>Math.abs(e.clientX-drag.startX)*1.4){drag=null;return}if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5)return;
   yaw=((yaw+(e.clientX-drag.x)*.65+540)%360)-180;pitch=Math.max(-32,Math.min(32,pitch+(e.clientY-drag.y)*.35));drag.x=e.clientX;drag.y=e.clientY;updateCamera();draw();});
  function pointInside(pt,ps){let ins=false;for(let i=0,j=ps.length-1;i<ps.length;j=i++){let a=ps[i],b=ps[j];if(((a[1]>pt[1])!==(b[1]>pt[1]))&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])ins=!ins}return ins}
- c.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6){const r=c.getBoundingClientRect(),pt=[e.clientX-r.left,e.clientY-r.top];for(let j=hit.length-1;j>=0;j--)if(pointInside(pt,hit[j].ps)){select(hit[j].id);break}}drag=null});
+ c.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6){const r=c.getBoundingClientRect(),pt=[e.clientX-r.left,e.clientY-r.top];for(let j=hit.length-1;j>=0;j--)if(pointInside(pt,hit[j].ps)){trace=null;select(hit[j].id);break}}drag=null});
  c.addEventListener('pointercancel',()=>drag=null);
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw()).observe(c);else window.addEventListener('resize',draw);
  const questions=[
@@ -906,7 +1033,7 @@ table.tt td strong{color:var(--ink)}
  $('#ht-showanswer').addEventListener('click',()=>{const q=questions[qi];$('#ht-qfeedback').textContent='正确答案：'+q[1][q[2]]+'。'+q[3];[...$('#ht-qoptions').children].forEach((x,j)=>x.classList.toggle('ht-picked',j===q[2]))});
  $('#ht-nextquestion').addEventListener('click',()=>{qi=(qi+1)%questions.length;question()});
  document.addEventListener('cardio:view',e=>{if(e.detail==='anatomy')window.requestAnimationFrame(draw);else stop()});
- select('lv',false);setStep(0);question();window.requestAnimationFrame(draw);
+ setStep(0);select('lv',false);question();window.requestAnimationFrame(draw);
 })();
 </script>
 </section>
