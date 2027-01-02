@@ -71,3 +71,5 @@ cp dist/index.html index.html
 ### v2.2 心电图学习路径
 
 新增 P/PR/QRS/ST/T/QT 点选、心率与 RR 大小格计算、额面电轴投影实验，增加窦速/窦缓/房早三种节律，还包括束支阻滞、心室肥厚、预激、ST-T/Q 波以及相邻导联定位的原创教学示意。闭卷题采用原创案例并随机排序。教学结构参考微信公众号「医考之声」[关于心电图，最全的总结！](https://mp.weixin.qq.com/s/mV5Sq8osK26-gt86RrbOfw)，未转载原文、口诀或配图；医学表述按模块所链接的 AHA/ACC/HRS 和 ESC 指南核对。所有波形为合成教学图，不代表患者数据，不应用于临床诊断。
+
+> 作者：桂楚晓白（临床医学大四）· 博客 https://xiaobai076.github.io/ · X @xiaobai1573
