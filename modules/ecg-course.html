@@ -1,0 +1,208 @@
+<style>
+#ecg-module .ecg-course-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+#ecg-module .ecg-course-nav button{flex:1 1 120px;min-height:44px;font-weight:650}
+#ecg-module #ecg-basic-panel svg,#ecg-module #ecg-shape-panel svg{min-width:0}
+#ecg-module .ecg-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;align-items:start}
+#ecg-module .ecg-explain{background:#edf6f4;border-radius:10px;padding:12px;margin:10px 0}
+#ecg-module .ecg-explain h4{margin:0 0 6px;font-size:15px;color:#226a62}
+#ecg-module .ecg-explain p{margin:4px 0}
+#ecg-module .ecg-cue{color:#fff;background:#226a62;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:700;display:inline-block;margin-right:6px}
+#ecg-module .ecg-steps{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+#ecg-module .ecg-steps button{min-height:38px;flex:1 0 auto;font-size:14px}
+#ecg-module .ecg-metric{font-size:clamp(24px,4vw,36px);font-weight:800;color:#226a62;margin:4px 0}
+#ecg-module input[type=range]{width:100%;accent-color:#27837e}
+#ecg-module .ecg-axis-wrap svg{max-width:350px;margin:auto}
+#ecg-module .ecg-morph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.68fr);gap:14px;align-items:start}
+#ecg-module .ecg-formulas{line-height:1.8;color:#284e53}
+#ecg-module .ecg-quiz-choice{display:block;text-align:left;width:100%;margin:7px 0;min-height:44px}
+#ecg-module .ecg-quiz-choice.good{background:#dcefe0;border-color:#4b9a60;color:#23562e}
+#ecg-module .ecg-quiz-choice.bad{background:#fce6e3;border-color:#c86d60;color:#8d372b}
+#ecg-module .ecg-wall-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#ecg-module .ecg-wall-grid button{text-align:center;font-size:14px}
+#ecg-module .ecg-wall-grid small{display:block;font-size:12px;margin-top:3px}
+#ecg-module .ecg-course-source{font-size:.84rem;color:var(--ecg-muted);line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:620px){#ecg-module .ecg-morph-grid{grid-template-columns:1fr}#ecg-module .ecg-wall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ecg-module .ecg-course-nav button{flex-basis:40%;font-size:13px;padding:6px 4px}}
+</style>
+<p><strong>学习顺序：</strong> 先把电传导与波形对应起来，再量时间、心率和电轴，最后理解节律、传导阻滞、肥厚和 ST-T 改变。每部分都从识图、机制和易混点入手。</p>
+<div class="ecg-course-nav" role="tablist" aria-label="心电图学习路径">
+  <button type="button" role="tab" data-ecg-tab="basic" aria-selected="true" aria-pressed="true">① 基础判读</button>
+  <button type="button" role="tab" data-ecg-tab="rhythm" aria-selected="false" aria-pressed="false">② 节律识别 · 14种</button>
+  <button type="button" role="tab" data-ecg-tab="shape" aria-selected="false" aria-pressed="false">③ 形态与缺血</button>
+  <button type="button" role="tab" data-ecg-tab="test" aria-selected="false" aria-pressed="false">④ 闭卷闯关</button>
+</div>
+<div id="ecg-basic-panel" class="ecg-course-panel" role="tabpanel">
+ <div class="ecg-box">
+  <h3>第一步：心电图为什么会有这些波？</h3>
+  <p class="ecg-label">电激动沿窦房结 → 心房 → 房室结 → 希氏束 → 左右束支 → 浦肯野纤维 → 心室肌传导。选一个波形看它对应什么电活动。</p>
+  <div class="ecg-steps" id="ecg-wave-controls"></div>
+  <svg id="ecg-wave-study" class="ecg-course-svg" viewBox="0 0 640 195" role="img" aria-label="正常 P、QRS、T 波和各间期示意"></svg>
+  <div class="ecg-explain" aria-live="polite"><h4 id="ecg-wave-title"></h4><p id="ecg-wave-exp"></p><p id="ecg-wave-tip"></p></div>
+  <p class="ecg-tip">成人常见教学范围：PR 0.12–0.20 s；QRS 通常 &lt;0.12 s（需结合形态）；QT 随心率变化，需看 QTc。心房复极波通常很小，常被 QRS 掩盖。电活动不等于机械收缩本身。</p>
+ </div>
+ <div class="ecg-mini-grid">
+  <div class="ecg-box">
+   <h3>第二步：怎么数心率</h3>
+   <p class="ecg-label">标准纸速 25 mm/s：小格 0.04 s、大格 0.20 s；增益 10 mm/mV：小格 0.1 mV。本示意节律条横向按纸速标度，纵向仅示意。</p>
+   <label for="ecg-rate-study">调节示例窦性心率</label><input id="ecg-rate-study" type="range" min="40" max="160" step="5" value="75">
+   <div class="ecg-metric" id="ecg-rate-number"></div>
+   <svg id="ecg-rate-graph" viewBox="0 0 640 150" role="img" aria-label="心率变化与RR间距"></svg>
+   <p id="ecg-rate-result" class="ecg-formulas"></p>
+   <div class="ecg-explain"><h4>不规则心律怎么数？</h4><p>规则 RR 可用 60/RR（秒）、300/大格 或 1500/小格。遇到不规则节律，可以在 10 秒节律条数 QRS 再 × 6；这是平均室率估算。房率看 P-P，室率看 R-R，二者不必相等。</p></div>
+  </div>
+  <div class="ecg-box">
+   <h3>第三步：电轴方向</h3>
+   <p class="ecg-label">把平均 QRS 电向量投影到 I、II、aVF。拖动角度看三个导联净方向怎么变。</p>
+   <label for="ecg-axis-angle">额面 QRS 电轴</label><input id="ecg-axis-angle" type="range" min="-180" max="180" step="5" value="60">
+   <div class="ecg-metric" id="ecg-axis-label"></div>
+   <div class="ecg-axis-wrap"><svg id="ecg-axis-svg" viewBox="0 0 320 280" role="img" aria-label="额面电轴及I、II、aVF方向示意"></svg></div>
+   <div class="ecg-points" id="ecg-axis-points"></div>
+   <div class="ecg-explain"><h4>快速辨别</h4><p>I 与 aVF 都正，多数在正常轴。I 正、aVF 负时再看 II：II 正可在 −30° 至 0°；II 负更支持左偏。成人常用正常区间 −30°～+90°，边界附近需准确测量；电轴偏移不直接等同某种疾病。</p></div>
+  </div>
+ </div>
+ <div class="ecg-box">
+  <h3>床旁判读顺序 · 先从六个问题开始</h3>
+  <div class="ecg-points"><div class="ecg-point"><b>① 校准</b>纸速、增益、伪差</div><div class="ecg-point"><b>② 心率</b>房率 / 室率</div><div class="ecg-point"><b>③ 心律</b>RR 和 P-P 是否规律</div><div class="ecg-point"><b>④ P / PR</b>P 的来源、房室关系</div><div class="ecg-point"><b>⑤ QRS / 电轴</b>宽窄、形态、方向</div><div class="ecg-point"><b>⑥ ST-T / QT</b>复极及相邻导联变化</div></div>
+  <p class="ecg-tip">窦性心律需要证据：窦性 P 波（典型 II 导联正、aVR 负）且规律下传；不只凭 60–100 次/分判断。窦缓/窦速仍可能是窦性心律。</p>
+ </div>
+</div>
+<div id="ecg-shape-panel" class="ecg-course-panel" role="tabpanel" hidden>
+ <div class="ecg-box">
+  <h3>波形辨析 · 传导、肥厚与缺血</h3>
+  <p class="ecg-label">选择一种形态查看两条教学导联。此处采用原创示意波形，非真实 12 导联，也不提供诊断、排除疾病或测量病人的功能。</p>
+  <div class="ecg-steps" id="ecg-shape-controls"></div>
+  <div class="ecg-morph-grid">
+   <div>
+    <div class="ecg-graph"><svg id="ecg-shape-svg" viewBox="0 0 640 260" role="img" aria-label="选定心电图形态的合成教学对照"></svg></div>
+    <p class="ecg-tip">曲线用于辨认特征；振幅与时程为相对示意，不用于实际临床阈值测量。</p>
+   </div>
+   <div id="ecg-shape-explanation" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="ecg-box">
+  <h3>心肌梗死的经典动态变化 · 不是固定时间表</h3>
+  <p class="ecg-label">选择阶段，观察同一教学导联在某些急性冠脉闭塞情境中可能出现的变化。并不是每位患者都按此顺序演变；实际可能无显著 ST 抬高、无异常 Q 波，也可能伴早期再灌注变化。</p>
+  <div id="ecg-stage-controls" class="ecg-steps"></div>
+  <svg id="ecg-stage-svg" viewBox="0 0 640 180" role="img" aria-label="经典心肌缺血演变的合成心电图"></svg>
+  <div class="ecg-explain" aria-live="polite"><h4 id="ecg-stage-title"></h4><p id="ecg-stage-copy"></p></div>
+ </div>
+ <div class="ecg-box">
+  <h3>缺血定位：哪些导联一起看？</h3>
+  <p class="ecg-label">用相邻导联理解心脏不同观察方向，而不是把一条导联当作一个病变的绝对证明。</p>
+  <div id="ecg-wall-controls" class="ecg-wall-grid"></div>
+  <div class="ecg-explain" aria-live="polite"><h4 id="ecg-wall-title"></h4><p id="ecg-wall-copy"></p></div>
+  <div class="ecg-explain"><h4>ST 段的数值只是临床判读的一部分</h4><p>在相应临床情境、无左室肥厚或束支阻滞等影响时，新发 J 点 ST 抬高见于 ≥2 个相邻导联：除 V2–V3 外通常 ≥1 mm；V2–V3 男 &lt;40 岁 ≥2.5 mm，男 ≥40 岁 ≥2 mm，女 ≥1.5 mm。新发水平或下斜型 ST 压低 ≥0.5 mm、见于 ≥2 个相邻导联也可提示缺血；复极异常有多种原因。</p><p>急性心肌梗死诊断通常还需肌钙蛋白动态改变（至少一次超过第 99 百分位）与急性缺血证据。心电图可能不典型，正常或某个单独 ST-T/Q 波表现不能排除或确认心梗。</p></div>
+ </div>
+</div>
+<div id="ecg-test-panel" class="ecg-course-panel" role="tabpanel" hidden>
+ <div class="ecg-box">
+  <h3>闭卷辨析 · 不只记住长什么样</h3>
+  <p class="ecg-label">打乱基础、节律、传导与形态题；先认真作答再看解析，特别是相似概念与例外。</p>
+  <div class="ecg-tools"><span id="ecg-test-progress"></span><button type="button" id="ecg-test-reset">重新开始</button></div>
+  <h4 id="ecg-test-question" aria-live="polite"></h4>
+  <div id="ecg-test-options"></div>
+  <div id="ecg-test-feedback" class="ecg-explain" aria-live="polite" hidden></div>
+  <button type="button" id="ecg-test-next" hidden>下一题</button>
+ </div>
+</div>
+<p class="ecg-course-source"><strong>学习结构灵感：</strong> 医考之声公众号《关于心电图，最全的总结！》（<a href="https://mp.weixin.qq.com/s/mV5Sq8osK26-gt86RrbOfw" target="_blank" rel="noopener noreferrer">原文链接</a>），仅参考“图形辨认—机制理解—易混辨析”的组织思路，未复制文章口诀、表格或配图。参考标准：<a href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.108.191095" target="_blank" rel="noopener">AHA/ACCF/HRS 心电图标准化：传导障碍</a>、<a href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.108.191097" target="_blank" rel="noopener">心腔肥厚</a>、<a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000000628" target="_blank" rel="noopener">2018 ACC/AHA/HRS 心动过缓与传导障碍</a>、<a href="https://academic.oup.com/eurheartj/article/41/5/655/5556821" target="_blank" rel="noopener">2019 ESC 室上性心动过速指南</a>、<a href="https://academic.oup.com/eurheartj/article/44/38/3720/7243210" target="_blank" rel="noopener">2023 ESC 急性冠状动脉综合征指南</a>、<a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001193" target="_blank" rel="noopener">2023 ACC/AHA/ACCP/HRS 房颤指南</a>。实际心电图须由专业人员结合临床判断，出现持续胸痛、明显气促、晕厥等急症表现请及时急诊就医。</p>
+<script>
+(function(){
+'use strict';
+const host=document.querySelector('#ecg-module'); if(!host)return;
+const $=id=>host.querySelector(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabButtons=[...host.querySelectorAll('[data-ecg-tab]')];
+tabButtons.forEach(b=>b.addEventListener('click',()=>{tabButtons.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',String(on));x.setAttribute('aria-pressed',String(on));$('#ecg-'+x.dataset.ecgTab+'-panel').hidden=!on;});if(b.dataset.ecgTab!=='rhythm'){const play=$('#ecg-play');if(play&&play.textContent.includes('暂停'))play.click();}}));
+function grid(id,w,h,small=8){return '<defs><pattern id="'+id+'-small" width="'+small+'" height="'+small+'" patternUnits="userSpaceOnUse"><path d="M'+small+' 0H0V'+small+'" fill="none" stroke="#f0c9cf" stroke-width=".55"/></pattern><pattern id="'+id+'-big" width="'+small*5+'" height="'+small*5+'" patternUnits="userSpaceOnUse"><rect width="'+small*5+'" height="'+small*5+'" fill="url(#'+id+'-small)"/><path d="M'+small*5+' 0H0V'+small*5+'" fill="none" stroke="#e2a5ae" stroke-width=".8"/></pattern></defs><rect width="'+w+'" height="'+h+'" fill="url(#'+id+'-big)"/>';}
+const line=(points,x,y,sx,sy)=>points.map(([t,a],i)=>(i?'L':'M')+(x+t*sx).toFixed(1)+' '+(y-a*sy).toFixed(1)).join(' ');
+const normal=[[0,0],[.08,0],[.105,.04],[.135,.11],[.165,.14],[.195,.1],[.22,0],[.26,0],[.278,-.1],[.30,1.02],[.325,-.26],[.35,0],[.43,0],[.47,.12],[.52,.3],[.56,.32],[.60,.21],[.66,0],[.85,0],[1,0]];
+const waves=[
+ ['P波',.08,.22,'P波 · 心房除极','窦房结发出冲动后，左右心房肌依次电激动，体表记录到 P 波。','注意：P 波的方向与形态可帮助识别起搏来源。'],
+ ['PR间期',.08,.26,'PR间期 · 房室传导时间','从 P 波起点量到 QRS 起点，包含心房激动及房室结等后续传导。','缓慢的房室结传导给心室充盈留时间；PR延长不必然表示心搏脱漏。'],
+ ['QRS波群',.26,.35,'QRS · 心室除极','希氏束、束支和浦肯野纤维迅速把兴奋送入心室肌，形成较窄的波群。','宽QRS可能提示心室起源、束支阻滞、预激等，不能只凭宽度定病因。'],
+ ['ST段',.35,.43,'ST段 · J点至T波开始','QRS末端（J点）至T波起始，是心室复极早期相关阶段。','ST与基线的关系应在校准合适、多个相邻导联及临床背景下分析。'],
+ ['T波',.43,.66,'T波 · 心室复极','心室复极形成 T 波，方向和形态受复极梯度及导联方向影响。','T倒置、高尖、低平各有多种原因，不能凭单个T波判断缺血类型。'],
+ ['QT间期',.26,.66,'QT间期 · 心室电活动总时程','由QRS起点至T波终点，包含心室除极和复极。','QT随心率改变，临床通常结合校正QT（QTc）、性别、药物、电解质等评估。']
+];
+function renderWave(i){const w=waves[i],svg=$('#ecg-wave-study');svg.innerHTML=grid('cw',640,195)+`<rect x="${48+w[1]*480}" y="18" width="${(w[2]-w[1])*480}" height="152" fill="#c6e6dc" opacity=".7"/><path d="${line(normal,48,120,480,78)}" fill="none" stroke="#213e43" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><text x="50" y="18" style="font-size:12px">形态示意 · 非比例，不按格测量</text><line x1="${48+w[1]*480}" y1="170" x2="${48+w[2]*480}" y2="170" stroke="#226a62" stroke-width="3"/><text x="${48+(w[1]+w[2])*240}" y="186" text-anchor="middle" style="font-size:13px;fill:#226a62">${esc(w[0])}</text>`;
+ [['P',.165,102],['QRS',.30,30],['T',.56,86]].forEach(([l,t,y])=>svg.insertAdjacentHTML('beforeend',`<text x="${48+t*480}" y="${y}" text-anchor="middle" style="font-size:12px">${l}</text>`));
+ $('#ecg-wave-title').textContent=w[3];$('#ecg-wave-exp').textContent=w[4];$('#ecg-wave-tip').textContent=w[5];[...$('#ecg-wave-controls').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+waves.forEach((w,i)=>{let b=document.createElement('button');b.type='button';b.textContent=w[0];b.addEventListener('click',()=>renderWave(i));$('#ecg-wave-controls').append(b)});renderWave(0);
+function rate(){const n=Number($('#ecg-rate-study').value),rr=60/n,sx=200,sy=65,svg=$('#ecg-rate-graph');$('#ecg-rate-number').textContent=n+' 次/分';let d='';for(let x=0;x<640;x++){const t=x/sx;let y=0;for(let k=-2;k<=10;k++){const q=k*rr+.18;const g=(m,b,a)=>a*Math.exp(-.5*((t-q-m)/b)**2);y+=g(-.14,.028,.12)+g(-.023,.008,-.12)+g(0,.012,.9)+g(.027,.012,-.25)+g(Math.min(.23,rr*.38),.045,.26)}d+=(x?'L':'M')+x+' '+(90-y*sy).toFixed(1);}svg.innerHTML=grid('cr',640,150)+`<path d="${d}" fill="none" stroke="#253e41" stroke-width="1.9"/><line x1="36" y1="18" x2="${36+rr*sx}" y2="18" stroke="#226a62" stroke-width="2.2"/><circle cx="36" cy="18" r="3" fill="#226a62"/><circle cx="${36+rr*sx}" cy="18" r="3" fill="#226a62"/><text x="${36+rr*sx/2}" y="33" text-anchor="middle" style="font-size:12px">RR ${rr.toFixed(2)}s</text>`;$('#ecg-rate-result').textContent='RR = '+rr.toFixed(3)+' 秒；约 '+(rr/.2).toFixed(1)+' 大格 / '+(rr/.04).toFixed(1)+' 小格。60 ÷ '+rr.toFixed(3)+' ≈ '+n+' 次/分。';}
+$('#ecg-rate-study').addEventListener('input',rate);rate();
+function axis(){const a=Number($('#ecg-axis-angle').value),r=Math.PI/180,cl=a>=-30&&a<=90?'正常轴':a< -30&&a>=-90?'左偏':a>90&&a<180?'右偏':'极端轴区';$('#ecg-axis-label').textContent=(a>0?'+':'')+a+'° · '+cl;
+ const svg=$('#ecg-axis-svg'),cx=160,cy=134,rad=100;let h='<circle cx="160" cy="134" r="100" fill="#f2f8f5" stroke="#aac9ba" stroke-width="1.3"/>';for(let n=0;n<360;n+=30){const t=n*r;h+=`<line x1="${cx+80*Math.cos(t)}" y1="${cy+80*Math.sin(t)}" x2="${cx+100*Math.cos(t)}" y2="${cy+100*Math.sin(t)}" stroke="#aac9ba"/>`;}
+ const leads=[['I',0],['II',60],['aVF',90]];let points='';
+ leads.forEach(([name,deg])=>{const t=deg*r,c=Math.cos((a-deg)*r),sign=Math.abs(c)<.06?'近等电':c>0?'净正':'净负';h+=`<line x1="${cx-95*Math.cos(t)}" y1="${cy-95*Math.sin(t)}" x2="${cx+95*Math.cos(t)}" y2="${cy+95*Math.sin(t)}" stroke="#71958b" stroke-dasharray="4 5"/><text x="${cx+117*Math.cos(t)}" y="${cy+117*Math.sin(t)+4}" text-anchor="middle" style="font-size:12px;fill:#355f58">${name}</text>`;points+=`<div class="ecg-point"><b>${name}</b>${sign}（投影 ${c.toFixed(2)}）</div>`;});
+ h+=`<defs><marker id="ecg-axis-arrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#ae2c48"/></marker></defs><line x1="160" y1="134" x2="${cx+86*Math.cos(a*r)}" y2="${cy+86*Math.sin(a*r)}" stroke="#ae2c48" stroke-width="4" marker-end="url(#ecg-axis-arrow)"/><circle cx="160" cy="134" r="4" fill="#ae2c48"/><text x="160" y="16" text-anchor="middle" style="font-size:12px">−90°</text><text x="22" y="134" style="font-size:12px">±180°</text><text x="278" y="134" style="font-size:12px">0°</text>`;svg.innerHTML=h;$('#ecg-axis-points').innerHTML=points;}
+$('#ecg-axis-angle').addEventListener('input',axis);axis();
+const join=(q,t=[[.46,0],[.5,.15],[.56,.25],[.63,.1],[.68,0],[1,0]])=>[[0,0],[.08,0],[.13,.12],[.18,0],...q,...t];
+const presets={
+ normal:normal,
+ rbbbV1:join([[.25,0],[.265,.28],[.30,-.48],[.35,.78],[.39,.54],[.425,0]],[[.46,0],[.51,-.18],[.59,-.1],[.65,0],[1,0]]),
+ rbbbV6:join([[.25,0],[.27,.82],[.29,.15],[.35,-.34],[.41,-.26],[.425,0]]),
+ lbbbV1:join([[.25,0],[.27,.12],[.30,-.75],[.35,-.87],[.40,-.34],[.43,0]]),
+ lbbbV6:join([[.25,0],[.29,.76],[.33,.65],[.37,.83],[.40,.5],[.43,0]],[[.46,-.04],[.53,-.23],[.60,-.1],[.67,0],[1,0]]),
+ lvhV1:join([[.26,0],[.28,.22],[.30,-1.24],[.34,0]]),
+ lvhV5:join([[.26,0],[.28,-.1],[.30,1.48],[.33,0]],[[.35,-.12],[.44,-.15],[.53,-.35],[.65,0],[1,0]]),
+ rvhV1:join([[.26,0],[.28,-.05],[.30,1.17],[.33,-.2],[.35,0]]),
+ rvhV6:join([[.26,0],[.28,.23],[.31,-.89],[.35,0]]),
+ delta:[[0,0],[.05,0],[.08,.1],[.12,0],[.15,0],[.18,.08],[.205,.26],[.245,.86],[.285,.3],[.32,-.22],[.35,0],[.44,0],[.53,.25],[.64,0],[1,0]],
+ elev:join([[.26,0],[.278,-.08],[.30,.82],[.326,-.16],[.35,.32]],[[.39,.34],[.45,.38],[.52,.55],[.59,.39],[.67,0],[1,0]]),
+ depress:join([[.26,0],[.278,-.1],[.30,.9],[.326,-.2],[.35,-.21]],[[.40,-.24],[.46,-.24],[.53,.06],[.64,0],[1,0]]),
+ invert:join([[.26,0],[.278,-.08],[.30,.82],[.326,-.16],[.35,0]],[[.43,0],[.5,-.19],[.56,-.33],[.61,-.18],[.68,0],[1,0]]),
+ qwave:join([[.25,0],[.275,-.52],[.305,-.5],[.33,.44],[.35,-.08],[.37,0]],[[.43,0],[.5,-.15],[.56,-.22],[.68,0],[1,0]])
+};
+const shapes=[
+ {title:'右束支阻滞',leads:[['V1','rbbbV1'],['V6','rbbbV6']],look:'V1/V2 见末端 R′样双峰；I / V6 可见宽的终末 S。完全性束支阻滞需综合形态及 QRS ≥ 120ms。',why:'右束传导延迟，右室较晚被激动，形成向右胸导联的终末向量。',trap:'仅看 V1 双峰不够；窄 QRS 的 rSr′ 或其他变异也可能出现。'},
+ {title:'左束支阻滞',leads:[['V1','lbbbV1'],['V6','lbbbV6']],look:'V1 常为 QS 或 rS，I、aVL、V5/V6 可有宽大切迹 R；伴继发性 ST-T 改变。',why:'左束传导受阻，激动主要从右室/室间隔向左室缓慢传播。',trap:'宽 QRS 不等于左束支阻滞；真实缺血合并束支阻滞需特殊判读。'},
+ {title:'左室肥厚提示',leads:[['V1','lvhV1'],['V5','lvhV5']],look:'左胸导联 R 电压增高、右胸导联 S 较深，部分有 ST-T 改变。标准增益常用教学指标 S(V1)+max R(V5,V6)>35 mm；Cornell 电压 S(V3)+R(aVL)>28 mm（男）或>20 mm（女）。',why:'左室肌量及电向量变化可能增加左向导联投影，但体型和传导等均影响幅度。',trap:'电压标准敏感性有限，不一定伴左轴偏移，也不能替代超声评估。'},
+ {title:'右室肥厚提示',leads:[['V1','rvhV1'],['V6','rvhV6']],look:'V1 可见 R/S>1，V5/V6 S 较深，可能伴右轴偏。',why:'右室贡献的电向量增强，使前、右方向导联的净投影变大。',trap:'V1 高 R 还可见于右束支阻滞、预激、后壁梗死等；不能凭单条波形诊断。'},
+ {title:'预激图形',leads:[['V4','delta'],['正常对照','normal']],look:'典型心室预激有短 PR（约≤0.12s）、QRS 初始缓慢顿挫的 δ 波和宽 QRS。',why:'旁路使部分心室提前被激动，正常传导与旁路激动形成融合。',trap:'心电图上的预激图形不等于伴心动过速症状的 WPW 综合征；不是所有预激都表现完全一致。'},
+ {title:'ST段抬高示意',leads:[['II','elev'],['aVF','elev']],look:'观察 J 点和随后 ST 段是否高于等电位线，相邻导联如何分布。',why:'急性缺血损伤可改变细胞膜电位及复极梯度，造成 ST 偏移。',trap:'ST 抬高也见于早复极、心包炎等；不能仅凭该图确诊梗死。'},
+ {title:'ST段压低示意',leads:[['V5','depress'],['V6','depress']],look:'观察 ST 水平或下斜型低于基线，是否在相邻导联出现。',why:'心肌缺血及其他复极异常都可改变 ST 段。',trap:'ST 压低并不特异，后壁心肌梗死也可能表现为 V1–V3 的镜像压低。'},
+ {title:'T波倒置示意',leads:[['V3','invert'],['V4','invert']],look:'T 波主方向相对异常，结合其他导联和既往记录判断是否新发。',why:'复极方向、时程及梯度改变可能造成 T 波异常。',trap:'缺血、肥厚、传导异常和多种非缺血情况都可能出现 T 波倒置。'},
+ {title:'异常Q波示意',leads:[['II','qwave'],['III','qwave']],look:'Q 波明显加深、增宽时，需结合导联特异标准及相邻分布。经典梗死演变可伴 ST 抬高、T 倒置或 Q 波形成，但并非必然或同时出现。',why:'心肌坏死或瘢痕可能减少局部除极贡献，使其他方向的电向量相对突出。',trap:'仅凭 Q 波大小不能确定病程、确诊急性心梗或判定能否治疗；须结合临床及检查。'}
+];
+function renderShape(i){const x=shapes[i],svg=$('#ecg-shape-svg');let h=grid('cm',640,260);x.leads.forEach(([lead,key],index)=>{const base=75+index*125;h+=`<text x="12" y="${base-49}" style="font-size:13px;fill:#36565a">${esc(lead)}</text><line x1="16" y1="${base}" x2="624" y2="${base}" stroke="#b6868c" stroke-dasharray="4 4"/><path d="${line(presets[key],44,base,275,43)}" fill="none" stroke="#263c40" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${line(presets[key],319,base,275,43)}" fill="none" stroke="#263c40" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`});svg.innerHTML=h;$('#ecg-shape-explanation').innerHTML=[['识图线索',x.look],['背后机制',x.why],['容易混淆',x.trap]].map(([title,body])=>`<div class="ecg-explain"><h4>${esc(title)}</h4><p>${esc(body)}</p></div>`).join('');[...$('#ecg-shape-controls').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));}
+shapes.forEach((s,i)=>{let b=document.createElement('button');b.type='button';b.textContent=s.title;b.addEventListener('click',()=>renderShape(i));$('#ecg-shape-controls').append(b)});renderShape(0);
+const stages=[
+ ['早期宽高T波','早期可能见宽基底、相对高大的T波；高T波也可见于电解质紊乱等。',join([[.26,0],[.28,-.1],[.30,.82],[.33,-.15],[.35,0]],[[.40,.07],[.47,.46],[.54,.67],[.61,.42],[.72,0],[1,0]])],
+ ['ST明显抬高','急性损伤可能导致J点与ST段明显上抬；真实急症必须结合完整心电图及临床评估。',presets.elev],
+ ['ST回落、T倒置','ST可能逐步回落、T波发生倒置，仍可能存在缺血或再灌注相关改变；不能据此判定安全。',presets.invert],
+ ['可能残留异常Q波','部分梗死可能形成或保留异常Q波，也可能没有持久Q波；不能仅凭Q波推断损伤范围或治疗意义。',presets.qwave]
+];
+function stage(i){const [title,copy,pts]=stages[i],svg=$('#ecg-stage-svg');svg.innerHTML=grid('cs',640,180)+`<line x1="30" y1="110" x2="610" y2="110" stroke="#b6868c" stroke-dasharray="4 4"/><path d="${line(pts,45,110,530,74)}" fill="none" stroke="#243e42" stroke-width="2.5" stroke-linejoin="round"/><text x="35" y="18" style="font-size:12px">单导联、非比例示意</text>`;$('#ecg-stage-title').textContent=title;$('#ecg-stage-copy').textContent=copy;[...$('#ecg-stage-controls').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));}
+stages.forEach((x,i)=>{let b=document.createElement('button');b.type='button';b.textContent=x[0];b.addEventListener('click',()=>stage(i));$('#ecg-stage-controls').append(b)});stage(0);
+const walls=[
+ ['间隔','V1–V2','观察右前胸方向及室间隔区域，与 V3–V4 等相邻导联共同判断。'],
+ ['前壁','V3–V4','主要观察前胸方向；前壁改变常涉及相邻胸导联，分布存在交叉。'],
+ ['侧壁','I、aVL、V5–V6','高侧壁及低侧壁导联可提供互补线索，注意相邻导联一致变化。'],
+ ['下壁','II、III、aVF','观察向下的额面导联；疑似下壁损伤时注意右室乃至后壁辅助评估。'],
+ ['后壁','V7–V9','可补加后壁导联；V1–V3 镜像 ST 压低等现象可能提示后壁缺血，但存在其他原因。'],
+ ['右室','V3R–V4R','右胸辅助导联可用于观察右室，特别是合并下壁改变的临床情境。']
+];function wall(i){$('#ecg-wall-title').textContent=walls[i][0]+' · '+walls[i][1];$('#ecg-wall-copy').textContent=walls[i][2];[...$('#ecg-wall-controls').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));}
+walls.forEach((x,i)=>{let b=document.createElement('button');b.type='button';b.innerHTML=esc(x[0])+'<small>'+esc(x[1])+'</small>';b.addEventListener('click',()=>wall(i));$('#ecg-wall-controls').append(b)});wall(0);
+const questions=[
+ ['标准纸速 25 mm/s，规则 RR 为 4 大格，室率约多少？',['60 次/分','75 次/分','100 次/分','150 次/分'],1,'4×0.20=0.80 秒；60/0.80=75。'],
+ ['I 导联净正、aVF 净负、II 净正，额面轴更可能位于？',['−30°至0°的正常边缘','+90°至180°','−90°至−180°','一定是左室肥厚'],0,'II 为正提示轴可能 −30°至0°。电轴不是肥厚确诊依据。'],
+ ['PR 间期测量从哪里到哪里？',['P 波终点至 QRS 终点','P 波起点至 QRS 起点','R 峰至下一 R 峰','QRS 起点至 T 终点'],1,'PR包含心房除极至心室开始除极前的传导时间。'],
+ ['静息心率 110，典型窦性 P 波每次先于窄 QRS，教学判断？',['室颤','窦性心动过速','心房扑动','三度房室传导阻滞'],1,'先确认窦性起源，再看频率；110次/分属于成人窦速示例。'],
+ ['RR 完全不规律且无明确规律 P 波，最符合哪种典型节律？',['窦性心律','一度房室阻滞','房颤','固定2:1房扑'],2,'典型房颤没有稳定 P 波，室率常不规则；特殊房颤合并完全房室阻滞时可能规则。'],
+ ['提前出现异常 P′，之后窄 QRS，最符合哪种教学示例？',['室早','房早','三度阻滞','室颤'],1,'房早源于心房，找提前 P′；也可伴差异传导或未下传，不总是窄 QRS。'],
+ ['每个 P 波都下传，PR 恒定延长至 0.24 秒。',['二度II型','一度房室阻滞','房颤','束支阻滞'],1,'只有传导延迟，没有脱漏，是一度房室传导异常。'],
+ ['PR逐次延长，随后 P 波不下传，下一周期 PR 缩短。',['二度I型','二度II型','一度阻滞','房扑'],0,'文氏现象是渐进性传导延迟后脱漏。'],
+ ['固定 PR、房率稳定，突然出现未下传 P 波，首先考虑？',['二度I型','二度II型','窦缓','房颤'],1,'这种模式支持 Mobitz II；单纯2:1阻滞不能仅靠PR判断亚型。'],
+ ['V1 有明显末端 R′，I/V6 有宽终末 S，QRS 明显宽，提示？',['左束支阻滞','右束支阻滞','一度房室阻滞','房颤'],1,'与右室终末延迟激动一致；诊断须判断完整标准。'],
+ ['短 PR、δ 波和宽 QRS，描述的是？',['心室预激图形','房颤必有特征','窦性心律','完全性房室阻滞'],0,'旁路提前激动部分心室形成δ波；图形本身不等同有症状的WPW综合征。'],
+ ['V1 高 R、右轴偏，仅凭这些能确诊右室肥厚吗？',['能','不能，需其他标准和临床/影像','必然左室肥厚','必然急性心梗'],1,'高 R 与右轴偏不是特异性表现，不能仅凭单项确诊。'],
+ ['II、III、aVF 是哪组观察方向？',['前壁','下壁','侧壁','右室辅助导联'],1,'这组额面导联主要观察下壁方向。'],
+ ['新发 ST 改变能否单独确诊或排除心肌梗死？',['一定能','没有ST抬高就能排除','不能，需临床、动态ECG及心肌损伤证据','仅看T波即可'],2,'缺血性 ECG 改变需要结合症状、动态变化、肌钙蛋白等。没有典型 ST 改变也不能排除心梗。']
+];
+let queue=[],cur=0,correct=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){queue=shuffle(questions.map((_,i)=>i));cur=0;correct=0;renderQuestion();}
+function renderQuestion(){answered=false;const f=$('#ecg-test-feedback'),n=$('#ecg-test-next');f.hidden=true;n.hidden=true;$('#ecg-test-options').replaceChildren();if(cur>=queue.length){$('#ecg-test-progress').textContent='本轮完成 · '+correct+' / '+queue.length;$('#ecg-test-question').textContent='复盘完成！可以重开一轮，重点回顾错误概念。';return;}const [q,opts,answer,why]=questions[queue[cur]];$('#ecg-test-progress').textContent='第 '+(cur+1)+' / '+queue.length+' 题 · 已答对 '+correct;$('#ecg-test-question').textContent=q;shuffle(opts.map((_,i)=>i)).forEach(i=>{let b=document.createElement('button');b.type='button';b.className='ecg-quiz-choice';b.textContent=opts[i];b.dataset.choice=i;b.addEventListener('click',()=>{if(answered)return;answered=true;const ok=i===answer;if(ok)correct++;[...$('#ecg-test-options').children].forEach(x=>{x.disabled=true;if(Number(x.dataset.choice)===answer)x.classList.add('good');else if(x===b)x.classList.add('bad')});f.hidden=false;f.textContent=(ok?'答对了！':'这题需要复习。正确选项：'+opts[answer]+'。')+' '+why;n.hidden=false;$('#ecg-test-progress').textContent='第 '+(cur+1)+' / '+queue.length+' 题 · 已答对 '+correct;});$('#ecg-test-options').append(b)});}
+$('#ecg-test-next').addEventListener('click',()=>{if(answered){cur++;renderQuestion();}});$('#ecg-test-reset').addEventListener('click',start);start();
+})();
+</script>

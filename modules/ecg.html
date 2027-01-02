@@ -21,8 +21,11 @@
 #ecg-module [hidden]{display:none!important}
 #ecg-module a{color:#287b77}
 </style>
-<h2 id="ecg-title">心电图实验室 · 12 导联与节律识别</h2>
+<h2 id="ecg-title">心电图实验室 · 从电活动到判读</h2>
 <p class="ecg-warning">仅供教学：下列波形为数学合成的简化示意，并非真实患者心电图；不能用于诊断或排除疾病。真实心电图需结合完整记录和临床情况判读。</p>
+<!-- ECG_COURSE -->
+<div id="ecg-rhythm-panel" class="ecg-course-panel" hidden>
+<h3>节律识别实验 · 14种节律</h3>
 <div class="ecg-tools">
 <label for="ecg-rhythm">节律：</label><select id="ecg-rhythm"></select>
 <button id="ecg-quiz" type="button" aria-pressed="false">遮答案练习</button>
@@ -48,6 +51,7 @@
 </div>
 <div class="ecg-box ecg-answer" id="ecg-answer" aria-live="polite"><h3 id="ecg-answer-name"></h3><div class="ecg-points" id="ecg-points"></div><p id="ecg-mechanism"></p><p id="ecg-trick"></p></div>
 <div class="ecg-box" id="ecg-hidden-hint" hidden><h3>先自己判断</h3><p>顺序：看心室率 → RR 是否整齐 → 找 P 波 → P 与 QRS 的关系 → QRS 宽度。用答案按钮核对。</p></div>
+</div><!-- ecg-rhythm-panel -->
 <p class="ecg-tip">判读要点参考：<a href="https://www.heart.org/en/health-topics/arrhythmia/about-arrhythmia" target="_blank" rel="noopener noreferrer">美国心脏协会（AHA）心律失常</a>；<a href="https://www.heart.org/en/health-topics/arrhythmia/about-arrhythmia/conduction-disorders" target="_blank" rel="noopener noreferrer">传导障碍</a>；<a href="https://www.heart.org/-/media/6AC9711257BD427B8C4638BC44523E48.pdf#page=6" target="_blank" rel="noopener noreferrer">AHA ACLS 节律学习材料</a>。波形独立生成，不是原图临摹。</p>
 <script>
 (function(){
@@ -56,6 +60,9 @@ const root=document.querySelector('#ecg-module'); if(!root)return;
 const $=s=>root.querySelector(s);
 const modes={
 normal:{name:'正常窦性心律',rate:'75 次/分',rr:'规则',p:'每个 QRS 前有窦性 P 波',pr:'恒定、正常',qrs:'窄',why:'窦房结规律起搏，依次传至心房、房室结和心室。',tip:'P 波与 QRS 一一对应，RR 整齐。'},
+sinustach:{name:'窦性心动过速',rate:'120 次/分',rr:'本例规则',p:'窦性 P 波先于每个 QRS',pr:'基本恒定',qrs:'本例窄',why:'窦房结发放频率加快，仍沿正常传导通路下传。',tip:'成人静息教学阈值 >100次/分；要先确认窦性P波，不凭心率单独判断。'},
+sinusbrady:{name:'窦性心动过缓',rate:'45 次/分',rr:'本例规则',p:'窦性 P 波先于每个 QRS',pr:'基本恒定',qrs:'本例窄',why:'窦房结发放频率降低，心房和心室仍顺序激动。',tip:'成人教学阈值 <60次/分，运动员和睡眠也可能正常；不能直接等同病窦。'},
+pac:{name:'房性期前收缩 PAC（房早）',rate:'背景75次/分',rr:'提前一次，随后较短代偿间歇',p:'提前出现形态不同的P波（P′）',pr:'提前P′后下传',qrs:'本例窄',why:'心房异位兴奋提前产生冲动，可重置窦房结。',tip:'找提前P′，本例QRS窄且非完全代偿；房早也可能差异性传导或不下传。'},
 af:{name:'心房颤动 AF',rate:'不固定（示例约 95）',rr:'绝对不规则',p:'无明确 P 波，可见 f 波',pr:'无法测量',qrs:'本例窄',why:'心房电活动紊乱，房室结不规则地下传冲动。',tip:'无规律 P 波 + RR 绝对不规则。并非所有房颤均能看见明显 f 波。'},
 flutter:{name:'心房扑动（2:1 下传）',rate:'150 次/分',rr:'本例规则',p:'锯齿样 F 波，约 300 次/分',pr:'不适用',qrs:'本例窄',why:'规则快速的心房折返，每两个心房冲动下传一个。',tip:'重点寻找下壁导联的连续 F 波；房扑也可有不固定的传导比例。'},
 pvc:{name:'室性期前收缩 PVC',rate:'背景 75 次/分',rr:'室早使间期提前并出现长间歇',p:'室早前无相关 P 波',pr:'背景正常',qrs:'提前、宽大畸形',why:'心室异位起搏，激动经心肌传播，常伴继发性 ST-T 改变。',tip:'本例有完全性代偿间歇；不能仅凭停顿诊断室早。'},
@@ -72,14 +79,17 @@ const g=(x,c,w)=>Math.exp(-0.5*((x-c)/w)**2);
 const limb={I:[.65,.09,.07,.22],II:[1,.13,.19,.30],III:[.35,.04,.12,.08],aVR:[-.825,-.11,-.13,-.26],aVL:[.15,.025,-.035,.07],aVF:[.675,.085,.155,.19],V1:[.28,.045,1.08,-.12],V2:[.52,.07,.84,.13],V3:[.83,.075,.5,.27],V4:[1.20,.10,.30,.34],V5:[1.1,.115,.20,.31],V6:[.9,.10,.15,.25]};
 const mod=(a,b)=>((a%b)+b)%b;
 function buildEvents(mode,start,end){
- const p=[],q=[];const a=(t)=>{if(t>=start-1&&t<=end+1)p.push(t)},v=(t,wide=false)=>{if(t>=start-1&&t<=end+1)q.push({t,wide})};
+ const p=[],q=[],ep=[];const a=(t)=>{if(t>=start-1&&t<=end+1)p.push(t)},v=(t,wide=false)=>{if(t>=start-1&&t<=end+1)q.push({t,wide})};
  if(mode==='af'){const intervals=[.68,.43,.86,.52,.79,.38,.69,.55,.95,.46],period=intervals.reduce((x,y)=>x+y,0); for(let k=Math.floor((start-1)/period);k*period<end+1;k++){let t=k*period+.22;for(const i of intervals){v(t);t+=i}}}
  else if(mode==='vf'){}
+ else if(mode==='sinustach'||mode==='sinusbrady'){const dt=mode==='sinustach'?.5:60/45;for(let n=Math.floor((start-1)/dt);n*dt<end+1;n++){const t=n*dt;a(t);v(t+(mode==='sinustach'?.15:.19));}}
+ else if(mode==='pac'){const period=5.28;for(let k=Math.floor((start-1)/period);k*period<end+1;k++){let t=k*period;for(const offset of [0,.8,1.6,2.4,3.68,4.48]){a(t+offset);v(t+offset+.19);}const pt=t+2.9;if(pt>=start-1&&pt<=end+1)ep.push(pt);v(pt+.18);}}
+
  else if(mode==='flutter'||mode==='vt'||mode==='svt'){const dt=mode==='flutter'?.4:mode==='vt'?1/3:.34;for(let n=Math.floor((start-1)/dt);n*dt<end+1;n++)v(n*dt+.24,mode==='vt')}
  else if(mode==='av3'){for(let n=Math.floor((start-1)/.8);n*.8<end+1;n++)a(n*.8);for(let n=Math.floor((start-1)/1.58);n*1.58<end+1;n++)v(n*1.58+.42,true)}
  else if(mode==='pvc'){for(let n=Math.floor((start-1)/.8);n*.8<end+1;n++){a(n*.8);const j=mod(n,6);if(j!==4)v(n*.8+.19);if(j===3)v(n*.8+.69,true)}}
  else{for(let n=Math.floor((start-1)/.8);n*.8<end+1;n++){let t=n*.8;a(t);let k=mod(n,4);if((mode==='av2i'||mode==='av2ii')&&k===3)continue;let delay=mode==='av1'?.32:mode==='av2i'?[.19,.25,.31][k]:.19;v(t+delay,mode==='av2ii')}}
- return {p,q};
+ return {p,q,ep};
 }
 function signal(mode,t,lead,events){
  const [r,p,s,tw]=limb[lead];let y=0;
@@ -87,8 +97,9 @@ function signal(mode,t,lead,events){
  if(mode==='flutter'){const f=mod(t,.2)/.2;y+=(lead==='II'||lead==='III'||lead==='aVF'?-1:lead==='V1'?1:.42)*(.105*(2*f-1)-.02*Math.sin(2*Math.PI*f));}
  if(mode==='vf'){return (.24+.17*Math.sin(t*2.2))*Math.sin(2*Math.PI*(4.3*t+.14*Math.sin(t*5.9)))+.12*Math.sin(2*Math.PI*7.8*t+.54)+.06*Math.sin(2*Math.PI*2.1*t)}
  for(const pt of events.p)if(Math.abs(t-pt)<.16)y+=p*g(t,pt,.025);
+ for(const pt of events.ep||[])if(Math.abs(t-pt)<.16)y+=-p*.7*g(t,pt,.034)+p*.24*g(t,pt+.04,.02);
  for(const e of events.q){let d=t-e.t;if(d<-.18||d>.58)continue;if(e.wide){let sign=lead==='aVR'?-1:lead==='V1'?-1:1;y+=sign*(.88*g(d,-.015,.045)-.48*g(d,.09,.043)-.27*g(d,.21,.055));}
- else {y+=-.10*r*g(d,-.025,.010)+r*g(d,0,.012)-s*g(d,.024,.014)+tw*g(d,mode==='flutter'||mode==='svt'?.145:.23,mode==='flutter'||mode==='svt'?.033:.053);}}
+ else {y+=-.10*r*g(d,-.025,.010)+r*g(d,0,.012)-s*g(d,.024,.014)+tw*g(d,mode==='flutter'||mode==='svt'||mode==='sinustach'?.145:.23,mode==='flutter'||mode==='svt'||mode==='sinustach'?.033:.053);}}
  return y;
 }
 const svgNS='http://www.w3.org/2000/svg';

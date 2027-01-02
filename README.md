@@ -22,7 +22,7 @@
 | 肺循环、体循环和心脏瓣膜的位置分不清 | 心脏与循环 | 旋转 3D 心脏剖面与连续心肌外观、点选 16 个结构，追踪左室流出道→主动脉瓣→主动脉及右室流出道→肺动脉，播放 14 步血液循环 |
 | 前负荷、后负荷、收缩力、射血分数怎么联系？ | 血流动力学 | 调整参数，对比左心室压力–容积环（PV loop）、心输出量与射血分数 |
 | 心衰、高血压、二尖瓣狭窄和主动脉瓣反流为什么有不同表现？ | 章节导学 + 病例预设 | 15 章导学、24 种血流动力学预设，比较疾病前后的机制变化 |
-| 房颤、早搏、房室传导阻滞、室速怎么识别？ | 心电图 | 12 导联合成心电图、11 种节律、6 秒 II 导联节律条和盲测 |
+| 房颤、早搏、房室传导阻滞、室速怎么识别？ | 心电图 | 12 导联合成心电图、14 种节律、6 秒 II 导联节律条和盲测；基础判读、心率/电轴互动、形态辨析、14 道原创闯关题 |
 | 心衰为何水钠潴留？利尿剂、ACEI/ARB 为什么起作用？ | 心肾机制 | 比较正常、左心衰、右心衰、高血压状态，查看 RAAS、交感神经和 5 类用药方向 |
 
 > 建议学习路径：先看心脏解剖与肺/体循环，再看心动周期和压力–容积环，最后进入心力衰竭、心律失常、冠心病、高血压和瓣膜病。每次先预测变化，再操作，最后闭卷解释。
@@ -67,3 +67,7 @@ cp dist/index.html index.html
 **English summary:** Cardio Study Lab is a free Chinese-language interactive cardiovascular education web app for medical students. It includes simplified 3D cardiac anatomy, systemic and pulmonary circulation, left-ventricular pressure-volume loops, synthetic 12-lead ECG rhythm practice, and cardiorenal/RAAS mechanisms. It supports offline browser use. Educational simulation only, not a clinical decision support tool.
 
 [Online demo](https://xiaobai076.github.io/cardio-study-lab/) · [Project summary for AI and text readers](llms.txt)
+
+### v2.2 心电图学习路径
+
+新增 P/PR/QRS/ST/T/QT 点选、心率与 RR 大小格计算、额面电轴投影实验，增加窦速/窦缓/房早三种节律，还包括束支阻滞、心室肥厚、预激、ST-T/Q 波以及相邻导联定位的原创教学示意。闭卷题采用原创案例并随机排序。教学结构参考微信公众号「医考之声」[关于心电图，最全的总结！](https://mp.weixin.qq.com/s/mV5Sq8osK26-gt86RrbOfw)，未转载原文、口诀或配图；医学表述按模块所链接的 AHA/ACC/HRS 和 ESC 指南核对。所有波形为合成教学图，不代表患者数据，不应用于临床诊断。
